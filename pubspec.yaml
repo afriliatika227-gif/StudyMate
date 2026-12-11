@@ -14,17 +14,29 @@ dependencies:
 
   cupertino_icons: ^1.0.8
   sqflite: ^2.4.4+1
-  sqflite_common_ffi_web: ^1.2.2
   path: ^1.9.1
+  sqflite_common_ffi_web: ^1.1.1
+  shared_preferences: ^2.5.3
+  flutter_local_notifications: ^22.3.3
+  timezone: ^0.11.2
   image_picker: ^1.2.4
-  shared_preferences: ^2.5.6
-  flutter_local_notifications: ^22.3.1
-  timezone: ^0.11.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icons/studymate_logo.png"
+  web:
+    generate: true
+    image_path: "assets/icons/studymate_logo.png"
+    background_color: "#FCFAFF"
+    theme_color: "#7552A6"

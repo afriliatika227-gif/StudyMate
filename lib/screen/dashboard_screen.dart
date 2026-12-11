@@ -14,21 +14,50 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  static const Color plum = Color(0xFF7552A6);
-  static const Color darkPlum = Color(0xFF35264F);
-  static const Color lavender = Color(0xFFF0EAFE);
-  static const Color pink = Color(0xFFFCEBF2);
-  static const Color peach = Color(0xFFFFF1E2);
-  static const Color background = Color(0xFFFCFAFF);
-  static const Color muted = Color(0xFF898397);
-  static const Color border = Color(0xFFEDE8F2);
-
   final DatabaseHelper _db = DatabaseHelper.instance;
 
   int jumlahMataKuliah = 0;
   int jumlahTugasAktif = 0;
   int jumlahDeadline = 0;
   bool sedangMemuat = true;
+
+  bool get isDark =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  Color get plum => Theme.of(context).colorScheme.primary;
+  Color get darkPlum => Theme.of(context).colorScheme.onSurface;
+  Color get muted => Theme.of(context).colorScheme.onSurfaceVariant;
+  Color get background => Theme.of(context).scaffoldBackgroundColor;
+  Color get surface => Theme.of(context).colorScheme.surface;
+  Color get border => Theme.of(context).colorScheme.outlineVariant;
+
+  Color get lavender => isDark
+      ? const Color(0xFF352A49)
+      : const Color(0xFFF0EAFE);
+
+  Color get pink => isDark
+      ? const Color(0xFF422D3B)
+      : const Color(0xFFFCEBF2);
+
+  Color get peach => isDark
+      ? const Color(0xFF443729)
+      : const Color(0xFFFFF1E2);
+
+  Color get bannerStart => isDark
+      ? const Color(0xFF49385F)
+      : const Color(0xFFE7DDFB);
+
+  Color get bannerEnd => isDark
+      ? const Color(0xFF3D304B)
+      : const Color(0xFFF6EAF5);
+
+  Color get cardPurple => isDark
+      ? const Color(0xFF352A49)
+      : const Color(0xFFE7DDFB);
+
+  Color get cardBorder => isDark
+      ? const Color(0xFF514263)
+      : const Color(0xFFDCD0F0);
 
   @override
   void initState() {
@@ -80,8 +109,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Gagal memuat ringkasan akademik.'),
+        SnackBar(
+          content: const Text('Gagal memuat ringkasan akademik.'),
+          backgroundColor: Theme.of(context).colorScheme.error,
         ),
       );
     }
@@ -202,14 +232,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         color: lavender,
                         borderRadius: BorderRadius.circular(15),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.school_rounded,
                         color: plum,
                         size: 27,
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -242,7 +272,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 const SizedBox(height: 27),
 
                 // SAPAAN
-                const Text(
+                Text(
                   'Halo, Tika Afrilia!',
                   style: TextStyle(
                     fontSize: 24,
@@ -251,8 +281,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     letterSpacing: -0.7,
                   ),
                 ),
+
                 const SizedBox(height: 7),
-                const Text(
+
+                Text(
                   'Semangat terus untuk hari ini!',
                   style: TextStyle(
                     fontSize: 14,
@@ -262,92 +294,310 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                 const SizedBox(height: 20),
 
-                // BANNER MOTIVASI DENGAN FOTO BUKU ASLI
+                // BANNER MOTIVASI
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(19),
+                  height: 174,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [
-                        Color(0xFFE7DDFB),
-                        Color(0xFFF6EAF5),
-                      ],
+                    gradient: LinearGradient(
+                      colors: isDark
+                          ? const [
+                              Color(0xFF49365F),
+                              Color(0xFF30263F),
+                              Color(0xFF292235),
+                            ]
+                          : const [
+                              Color(0xFFE8DDFB),
+                              Color(0xFFF2E9FA),
+                              Color(0xFFFCEBF2),
+                            ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    children: [
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Belajar hari ini,',
-                              style: TextStyle(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w800,
-                                color: darkPlum,
-                              ),
-                            ),
-                            SizedBox(height: 4),
-                            Text(
-                              'untuk masa depan yang lebih baik.',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: darkPlum,
-                                height: 1.5,
-                              ),
-                            ),
-                          ],
+                    borderRadius: BorderRadius.circular(25),
+                    border: Border.all(
+                      color: isDark
+                          ? const Color(0xFF59466E)
+                          : const Color(0xFFE4D7F2),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: plum.withValues(
+                          alpha: isDark ? 0.15 : 0.10,
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: SizedBox(
-                          width: 105,
-                          height: 105,
-                          child: Image.network(
-                            'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600',
-                            fit: BoxFit.cover,
-                            loadingBuilder: (context, child, progress) {
-                              if (progress == null) return child;
-
-                              return Container(
-                                color: Colors.white.withValues(alpha: 0.65),
-                                child: const Center(
-                                  child: CircularProgressIndicator(
-                                    color: plum,
-                                    strokeWidth: 2,
-                                  ),
-                                ),
-                              );
-                            },
-                            errorBuilder: (context, error, stackTrace) {
-                              return Container(
-                                color: Colors.white.withValues(alpha: 0.65),
-                                child: const Icon(
-                                  Icons.menu_book_rounded,
-                                  color: plum,
-                                  size: 35,
-                                ),
-                              );
-                            },
-                          ),
-                        ),
+                        blurRadius: 18,
+                        offset: const Offset(0, 7),
                       ),
                     ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(25),
+                    child: Stack(
+                      children: [
+                        // ORNAMEN DEKORATIF
+                        Positioned(
+                          right: 65,
+                          top: -65,
+                          child: Container(
+                            width: 145,
+                            height: 145,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.white.withValues(
+                                alpha: isDark ? 0.035 : 0.25,
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        Positioned(
+                          right: -35,
+                          bottom: -75,
+                          child: Container(
+                            width: 170,
+                            height: 170,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.white.withValues(
+                                alpha: isDark ? 0.035 : 0.22,
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        // KONTEN BANNER
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            19, 17, 13, 17,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                flex: 6,
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.center,
+                                  children: [
+                                    // LABEL
+                                    Container(
+                                      padding:
+                                          const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 6,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: isDark
+                                            ? Colors.white.withValues(
+                                                alpha: 0.10,
+                                              )
+                                            : Colors.white.withValues(
+                                                alpha: 0.65,
+                                              ),
+                                        borderRadius:
+                                            BorderRadius.circular(30),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            Icons.auto_awesome_rounded,
+                                            size: 12,
+                                            color: isDark
+                                                ? const Color(0xFFE4C9FF)
+                                                : const Color(0xFF7955A6),
+                                          ),
+                                          const SizedBox(width: 5),
+                                          Text(
+                                            'INSPIRASI HARI INI',
+                                            style: TextStyle(
+                                              fontSize: 9,
+                                              fontWeight: FontWeight.w800,
+                                              letterSpacing: 0.7,
+                                              color: isDark
+                                                  ? const Color(0xFFE8D5FF)
+                                                  : const Color(0xFF7552A6),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                    const SizedBox(height: 12),
+
+                                    Text(
+                                      'Belajar hari ini,',
+                                      style: TextStyle(
+                                        fontSize: 19,
+                                        fontWeight: FontWeight.w900,
+                                        letterSpacing: -0.6,
+                                        color: isDark
+                                            ? const Color(0xFFF7F0FF)
+                                            : const Color(0xFF49365F),
+                                      ),
+                                    ),
+
+                                    const SizedBox(height: 3),
+
+                                    Text(
+                                      'untuk masa depan yang lebih baik.',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        height: 1.5,
+                                        fontWeight: FontWeight.w500,
+                                        color: isDark
+                                            ? const Color(0xFFD9CBEA)
+                                            : const Color(0xFF695778),
+                                      ),
+                                    ),
+
+                                    const SizedBox(height: 11),
+
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          Icons.favorite_rounded,
+                                          size: 12,
+                                          color: isDark
+                                              ? const Color(0xFFFFB9D2)
+                                              : const Color(0xFFD7799E),
+                                        ),
+                                        const SizedBox(width: 5),
+                                        Text(
+                                          'Satu langkah setiap hari',
+                                          style: TextStyle(
+                                            fontSize: 9,
+                                            fontWeight: FontWeight.w700,
+                                            color: isDark
+                                                ? const Color(0xFFE9D8F8)
+                                                : const Color(0xFF795E8D),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+
+                              const SizedBox(width: 8),
+
+                              // GAMBAR BUKU
+                              Expanded(
+                                flex: 4,
+                                child: Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    Container(
+                                      width: 116,
+                                      height: 126,
+                                      decoration: BoxDecoration(
+                                        color: isDark
+                                            ? const Color(0xFF59466E)
+                                            : Colors.white.withValues(
+                                                alpha: 0.65,
+                                              ),
+                                        borderRadius:
+                                            BorderRadius.circular(23),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withValues(
+                                              alpha: isDark ? 0.15 : 0.08,
+                                            ),
+                                            blurRadius: 13,
+                                            offset: const Offset(0, 6),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                    ClipRRect(
+                                      borderRadius:
+                                          BorderRadius.circular(19),
+                                      child: SizedBox(
+                                        width: 105,
+                                        height: 115,
+                                        child: Image.network(
+                                          'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600',
+                                          fit: BoxFit.cover,
+                                          loadingBuilder:
+                                              (context, child, progress) {
+                                            if (progress == null) {
+                                              return child;
+                                            }
+
+                                            return Container(
+                                              color: lavender,
+                                              child: Center(
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  color: plum,
+                                                  strokeWidth: 2,
+                                                ),
+                                              ),
+                                            );
+                                          },
+                                          errorBuilder:
+                                              (context, error, stackTrace) {
+                                            return Container(
+                                              color: lavender,
+                                              child: Icon(
+                                                Icons.menu_book_rounded,
+                                                color: plum,
+                                                size: 42,
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ),
+
+                                    Positioned(
+                                      right: 0,
+                                      top: 0,
+                                      child: Container(
+                                        width: 29,
+                                        height: 29,
+                                        decoration: BoxDecoration(
+                                          color: isDark
+                                              ? const Color(0xFFD5B8F5)
+                                              : const Color(0xFF7552A6),
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: isDark
+                                                ? const Color(0xFF49365F)
+                                                : const Color(0xFFF0E7FA),
+                                            width: 2,
+                                          ),
+                                        ),
+                                        child: Icon(
+                                          Icons.auto_stories_rounded,
+                                          size: 15,
+                                          color: isDark
+                                              ? const Color(0xFF352544)
+                                              : Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
 
                 const SizedBox(height: 27),
 
-                // RINGKASAN
+                // RINGKASAN AKADEMIK
                 _sectionTitle('Ringkasan Akademik'),
+
                 const SizedBox(height: 5),
-                const Text(
+
+                Text(
                   'Pantau aktivitas perkuliahanmu.',
                   style: TextStyle(
                     fontSize: 12,
@@ -365,39 +615,46 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             ? '...'
                             : '$jumlahMataKuliah',
                         title: 'Mata Kuliah',
-                        icon: Icons.menu_book_rounded,
+                        imageUrl:
+                            'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=300',
                         color: lavender,
-                        iconColor: plum,
+                        fallbackIcon: Icons.menu_book_rounded,
                         onTap: () => _bukaHalaman(
                           const MataKuliahScreen(),
                         ),
                       ),
                     ),
+
                     const SizedBox(width: 10),
+
                     Expanded(
                       child: _summaryCard(
                         number: sedangMemuat
                             ? '...'
                             : '$jumlahTugasAktif',
                         title: 'Tugas Aktif',
-                        icon: Icons.assignment_rounded,
+                        imageUrl:
+                            'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=300',
                         color: pink,
-                        iconColor: const Color(0xFFC65D8A),
+                        fallbackIcon: Icons.assignment_rounded,
                         onTap: () => _bukaHalaman(
                           const TugasScreen(),
                         ),
                       ),
                     ),
+
                     const SizedBox(width: 10),
+
                     Expanded(
                       child: _summaryCard(
                         number: sedangMemuat
                             ? '...'
                             : '$jumlahDeadline',
                         title: 'Deadline',
-                        icon: Icons.calendar_month_rounded,
+                        imageUrl:
+                            'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=300',
                         color: peach,
-                        iconColor: const Color(0xFFD18A37),
+                        fallbackIcon: Icons.calendar_month_rounded,
                         onTap: () => _bukaHalaman(
                           const TugasScreen(),
                         ),
@@ -411,12 +668,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 // AKSES CEPAT
                 Row(
                   children: [
-                    Expanded(child: _sectionTitle('Akses Cepat')),
+                    Expanded(
+                      child: _sectionTitle('Akses Cepat'),
+                    ),
                     TextButton(
                       onPressed: () => _bukaHalaman(
                         const JadwalScreen(),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Lihat Jadwal',
                         style: TextStyle(
                           color: plum,
@@ -458,12 +717,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                 const SizedBox(height: 27),
 
-                // AGENDA
+                // AGENDA AKADEMIK
                 _sectionTitle('Agenda Akademik'),
+
                 const SizedBox(height: 6),
+
                 Text(
                   _tanggalHariIni(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: muted,
                   ),
@@ -472,7 +733,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 const SizedBox(height: 13),
 
                 Material(
-                  color: Colors.white,
+                  color: surface,
                   borderRadius: BorderRadius.circular(17),
                   child: InkWell(
                     onTap: () => _bukaHalaman(
@@ -494,16 +755,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               color: lavender,
                               borderRadius: BorderRadius.circular(13),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.calendar_today_rounded,
                               color: plum,
                               size: 21,
                             ),
                           ),
+
                           const SizedBox(width: 13),
-                          const Expanded(
+
+                          Expanded(
                             child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                              crossAxisAlignment:
+                                  CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   'Periksa jadwal kuliah',
@@ -513,7 +777,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     color: darkPlum,
                                   ),
                                 ),
-                                SizedBox(height: 5),
+
+                                const SizedBox(height: 5),
+
                                 Text(
                                   'Pastikan agenda akademikmu tetap teratur.',
                                   style: TextStyle(
@@ -525,7 +791,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               ],
                             ),
                           ),
-                          const Icon(
+
+                          Icon(
                             Icons.chevron_right_rounded,
                             color: muted,
                           ),
@@ -541,7 +808,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   child: Text(
                     'StudyMate  •  Kelola aktivitas akademikmu',
                     style: TextStyle(
-                      color: Colors.blueGrey.shade300,
+                      color: muted,
                       fontSize: 10,
                     ),
                   ),
@@ -555,10 +822,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   // JUDUL BAGIAN
-  static Widget _sectionTitle(String title) {
+  Widget _sectionTitle(String title) {
     return Text(
       title,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w800,
         color: darkPlum,
@@ -570,7 +837,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   // TOMBOL HEADER
   Widget _headerButton(IconData icon, VoidCallback onTap) {
     return Material(
-      color: Colors.white,
+      color: surface,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
@@ -593,63 +860,104 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   // KARTU RINGKASAN
-  static Widget _summaryCard({
+  Widget _summaryCard({
     required String number,
     required String title,
-    required IconData icon,
+    required String imageUrl,
     required Color color,
-    required Color iconColor,
+    required IconData fallbackIcon,
     required VoidCallback onTap,
   }) {
     return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(17),
+      color: cardPurple,
+      borderRadius: BorderRadius.circular(15),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(17),
+        borderRadius: BorderRadius.circular(15),
         child: Container(
           padding: const EdgeInsets.symmetric(
-            vertical: 14,
+            vertical: 11,
             horizontal: 9,
           ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(17),
-            border: Border.all(color: border),
+            color: cardPurple,
+            borderRadius: BorderRadius.circular(15),
+            border: Border.all(color: cardBorder),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 37,
-                height: 37,
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  icon,
-                  color: iconColor,
-                  size: 21,
-                ),
+              Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(9),
+                    child: SizedBox(
+                      width: 34,
+                      height: 34,
+                      child: Image.network(
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        loadingBuilder: (context, child, progress) {
+                          if (progress == null) return child;
+
+                          return Container(
+                            color: color,
+                            child: Center(
+                              child: SizedBox(
+                                width: 14,
+                                height: 14,
+                                child: CircularProgressIndicator(
+                                  color: plum,
+                                  strokeWidth: 1.7,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            color: color,
+                            child: Icon(
+                              fallbackIcon,
+                              color: plum,
+                              size: 19,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(width: 7),
+
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        number,
+                        style: TextStyle(
+                          fontSize: 23,
+                          fontWeight: FontWeight.w800,
+                          color: darkPlum,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 13),
-              Text(
-                number,
-                style: const TextStyle(
-                  fontSize: 25,
-                  fontWeight: FontWeight.w800,
-                  color: darkPlum,
-                ),
-              ),
-              const SizedBox(height: 3),
+
+              const SizedBox(height: 8),
+
               Text(
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10,
-                  fontWeight: FontWeight.w600,
-                  color: muted,
+                  fontWeight: FontWeight.w700,
+                  color: darkPlum,
                 ),
               ),
             ],
@@ -668,7 +976,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     required VoidCallback onTap,
   }) {
     return Material(
-      color: Colors.white,
+      color: surface,
       borderRadius: BorderRadius.circular(20),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -694,7 +1002,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                         return Container(
                           color: lavender,
-                          child: const Center(
+                          child: Center(
                             child: CircularProgressIndicator(
                               color: plum,
                               strokeWidth: 2,
@@ -705,7 +1013,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       errorBuilder: (context, error, stackTrace) {
                         return Container(
                           color: lavender,
-                          child: const Center(
+                          child: Center(
                             child: Icon(
                               Icons.image_not_supported_outlined,
                               color: plum,
@@ -716,6 +1024,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       },
                     ),
                   ),
+
                   Positioned(
                     top: 13,
                     left: 13,
@@ -725,15 +1034,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         vertical: 7,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.93),
+                        color: isDark
+                            ? const Color(0xFF292333).withValues(
+                                alpha: 0.94,
+                              )
+                            : Colors.white.withValues(alpha: 0.93),
                         borderRadius: BorderRadius.circular(30),
                       ),
                       child: Text(
                         label,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 9,
                           fontWeight: FontWeight.w800,
-                          color: plum,
+                          color: isDark
+                              ? const Color(0xFFD5B8FF)
+                              : const Color(0xFF7552A6),
                           letterSpacing: 0.7,
                         ),
                       ),
@@ -741,6 +1056,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 ],
               ),
+
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -754,16 +1070,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         children: [
                           Text(
                             title,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                               color: darkPlum,
                             ),
                           ),
+
                           const SizedBox(height: 5),
+
                           Text(
                             subtitle,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               color: muted,
                             ),
@@ -771,6 +1089,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ],
                       ),
                     ),
+
                     Container(
                       width: 37,
                       height: 37,
@@ -778,7 +1097,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         color: lavender,
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.arrow_forward_rounded,
                         color: plum,
                         size: 19,

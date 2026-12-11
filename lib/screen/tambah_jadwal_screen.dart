@@ -7,7 +7,6 @@ const Color _lavender = Color(0xFF806C9C);
 const Color _softLavender = Color(0xFFF0EBF6);
 const Color _pink = Color(0xFFD995B2);
 const Color _softPink = Color(0xFFFAEFF4);
-const Color _background = Color(0xFFFAF8FC);
 const Color _line = Color(0xFFEAE5EF);
 const Color _muted = Color(0xFF91899B);
 const Color _softGreen = Color(0xFFEDF5F0);
@@ -53,6 +52,36 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
   ];
 
   bool get sedangEdit => widget.jadwalAwal != null;
+
+  bool get isDark =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  Color get background =>
+      isDark ? const Color(0xFF171421) : const Color(0xFFFAF8FC);
+
+  Color get cardColor =>
+      isDark ? const Color(0xFF242033) : Colors.white;
+
+  Color get textColor =>
+      isDark ? const Color(0xFFF3EFFA) : _darkPlum;
+
+  Color get mutedColor =>
+      isDark ? const Color(0xFFB8AEC9) : _muted;
+
+  Color get lineColor =>
+      isDark ? const Color(0xFF403751) : _line;
+
+  Color get inputColor =>
+      isDark ? const Color(0xFF1D1929) : const Color(0xFFFCFBFD);
+
+  Color get accentColor =>
+      isDark ? const Color(0xFFB99AE8) : _plum;
+
+  Color get softLavender =>
+      isDark ? const Color(0xFF342B45) : _softLavender;
+
+  Color get softPink =>
+      isDark ? const Color(0xFF493044) : _softPink;
 
   @override
   void initState() {
@@ -124,12 +153,12 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
     IconData ikon, {
     bool pink = false,
   }) {
-    final warna = pink ? _pink : _plum;
+    final warna = pink ? _pink : accentColor;
 
     return InputDecoration(
       hintText: petunjuk,
-      hintStyle: const TextStyle(
-        color: _muted,
+      hintStyle: TextStyle(
+        color: mutedColor,
         fontSize: 12,
         fontWeight: FontWeight.w400,
       ),
@@ -139,23 +168,23 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
         size: 20,
       ),
       filled: true,
-      fillColor: const Color(0xFFFCFBFD),
+      fillColor: inputColor,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: 14,
         vertical: 16,
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(13),
-        borderSide: const BorderSide(color: _line),
+        borderSide: BorderSide(color: lineColor),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(13),
-        borderSide: const BorderSide(color: _line),
+        borderSide: BorderSide(color: lineColor),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(13),
-        borderSide: const BorderSide(
-          color: _plum,
+        borderSide: BorderSide(
+          color: accentColor,
           width: 1.5,
         ),
       ),
@@ -167,8 +196,8 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
       padding: const EdgeInsets.only(bottom: 9),
       child: Text(
         teks,
-        style: const TextStyle(
-          color: _darkPlum,
+        style: TextStyle(
+          color: textColor,
           fontSize: 13,
           fontWeight: FontWeight.w600,
         ),
@@ -185,13 +214,30 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
       context: context,
       initialTime: awal,
       builder: (context, child) {
+        final gelap =
+            Theme.of(context).brightness == Brightness.dark;
+
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: _plum,
+            colorScheme: ColorScheme(
+              brightness:
+                  gelap ? Brightness.dark : Brightness.light,
+              primary: gelap
+                  ? const Color(0xFFB99AE8)
+                  : _plum,
               onPrimary: Colors.white,
-              surface: Colors.white,
-              onSurface: _darkPlum,
+              secondary: gelap
+                  ? const Color(0xFFD995B2)
+                  : _pink,
+              onSecondary: Colors.white,
+              surface: gelap
+                  ? const Color(0xFF242033)
+                  : Colors.white,
+              onSurface: gelap
+                  ? const Color(0xFFF3EFFA)
+                  : _darkPlum,
+              error: Colors.red,
+              onError: Colors.white,
             ),
           ),
           child: child!,
@@ -216,8 +262,10 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
     bool mulai,
   ) {
     final terisi = waktu != null;
-    final warna = mulai ? _plum : _pink;
-    final latar = mulai ? _softLavender : _softPink;
+    final warna = mulai
+        ? accentColor
+        : (isDark ? const Color(0xFFD995B2) : _pink);
+    final latar = mulai ? softLavender : softPink;
 
     return InkWell(
       onTap: () => _pilihWaktu(mulai),
@@ -225,9 +273,11 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: cardColor,
           border: Border.all(
-            color: terisi ? warna.withValues(alpha: 0.55) : _line,
+            color: terisi
+                ? warna.withValues(alpha: 0.55)
+                : lineColor,
           ),
           borderRadius: BorderRadius.circular(14),
         ),
@@ -253,8 +303,8 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                 children: [
                   Text(
                     label,
-                    style: const TextStyle(
-                      color: _muted,
+                    style: TextStyle(
+                      color: mutedColor,
                       fontSize: 10,
                     ),
                   ),
@@ -262,7 +312,7 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                   Text(
                     terisi ? waktu.format(context) : 'Pilih jam',
                     style: TextStyle(
-                      color: terisi ? _darkPlum : _muted,
+                      color: terisi ? textColor : mutedColor,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                     ),
@@ -326,27 +376,27 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        foregroundColor: _darkPlum,
+        foregroundColor: textColor,
         title: Text(
           sedangEdit ? 'Edit Jadwal' : 'Tambah Jadwal',
-          style: const TextStyle(
-            color: _darkPlum,
+          style: TextStyle(
+            color: textColor,
             fontSize: 18,
             fontWeight: FontWeight.w700,
           ),
         ),
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
           child: Divider(
             height: 1,
             thickness: 1,
-            color: _line,
+            color: lineColor,
           ),
         ),
       ),
@@ -357,40 +407,36 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _header(),
-
               const SizedBox(height: 26),
-
-              const Text(
+              Text(
                 'Informasi Jadwal',
                 style: TextStyle(
-                  color: _darkPlum,
+                  color: textColor,
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-
               const SizedBox(height: 5),
-
-              const Text(
+              Text(
                 'Atur detail perkuliahanmu dengan mudah.',
                 style: TextStyle(
-                  color: _muted,
+                  color: mutedColor,
                   fontSize: 12,
                 ),
               ),
-
               const SizedBox(height: 17),
-
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(17),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: cardColor,
                   borderRadius: BorderRadius.circular(19),
-                  border: Border.all(color: _line),
+                  border: Border.all(color: lineColor),
                   boxShadow: [
                     BoxShadow(
-                      color: _plum.withValues(alpha: 0.045),
+                      color: Colors.black.withValues(
+                        alpha: isDark ? 0.12 : 0.045,
+                      ),
                       blurRadius: 18,
                       offset: const Offset(0, 6),
                     ),
@@ -400,10 +446,14 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _label('Mata Kuliah'),
-
                     DropdownButtonFormField<String>(
                       initialValue: mataKuliah,
                       isExpanded: true,
+                      dropdownColor: cardColor,
+                      style: TextStyle(
+                        color: textColor,
+                        fontSize: 13,
+                      ),
                       decoration: _dekorasi(
                         'Pilih mata kuliah',
                         Icons.menu_book_rounded,
@@ -414,8 +464,8 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                           value: nama,
                           child: Text(
                             nama,
-                            style: const TextStyle(
-                              color: _darkPlum,
+                            style: TextStyle(
+                              color: textColor,
                               fontSize: 13,
                             ),
                           ),
@@ -425,14 +475,16 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                         setState(() => mataKuliah = nilai);
                       },
                     ),
-
                     const SizedBox(height: 21),
-
                     _label('Hari Perkuliahan'),
-
                     DropdownButtonFormField<String>(
                       initialValue: hari,
                       isExpanded: true,
+                      dropdownColor: cardColor,
+                      style: TextStyle(
+                        color: textColor,
+                        fontSize: 13,
+                      ),
                       decoration: _dekorasi(
                         'Pilih hari',
                         Icons.calendar_today_rounded,
@@ -444,8 +496,8 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                           value: nama,
                           child: Text(
                             nama,
-                            style: const TextStyle(
-                              color: _darkPlum,
+                            style: TextStyle(
+                              color: textColor,
                               fontSize: 13,
                             ),
                           ),
@@ -457,11 +509,8 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                         }
                       },
                     ),
-
                     const SizedBox(height: 21),
-
                     _label('Waktu Perkuliahan'),
-
                     Row(
                       children: [
                         Expanded(
@@ -481,14 +530,15 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 21),
-
                     _label('Ruangan'),
-
                     TextField(
                       controller: ruanganController,
                       textCapitalization: TextCapitalization.words,
+                      style: TextStyle(
+                        color: textColor,
+                        fontSize: 13,
+                      ),
                       decoration: _dekorasi(
                         'Contoh: Gedung H, Ruang 301',
                         Icons.location_on_rounded,
@@ -498,29 +548,31 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                   ],
                 ),
               ),
-
               const SizedBox(height: 17),
-
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: _softGreen,
+                  color: isDark
+                      ? const Color(0xFF26372F)
+                      : _softGreen,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Row(
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.lightbulb_outline_rounded,
-                      color: Color(0xFF648A72),
+                      color: Color(0xFF8AB99A),
                       size: 19,
                     ),
-                    SizedBox(width: 10),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         'Pastikan waktu dan ruangan sudah sesuai agar jadwal kuliahmu tidak bertabrakan.',
                         style: TextStyle(
-                          color: Color(0xFF587563),
+                          color: isDark
+                              ? const Color(0xFFD0E8D8)
+                              : const Color(0xFF587563),
                           fontSize: 11,
                           height: 1.5,
                         ),
@@ -529,9 +581,7 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                   ],
                 ),
               ),
-
               const SizedBox(height: 23),
-
               SizedBox(
                 width: double.infinity,
                 height: 53,
@@ -551,7 +601,7 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _plum,
+                    backgroundColor: accentColor,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -560,14 +610,12 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                   ),
                 ),
               ),
-
               const SizedBox(height: 15),
-
               Center(
                 child: Text(
                   'StudyMate • Academic Management',
                   style: TextStyle(
-                    color: Colors.blueGrey.shade300,
+                    color: mutedColor,
                     fontSize: 10,
                     letterSpacing: 0.3,
                   ),
@@ -587,14 +635,22 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        gradient: const LinearGradient(
-          colors: [_lavender, _darkPlum],
+        gradient: LinearGradient(
+          colors: isDark
+              ? const [
+                  Color(0xFF55436F),
+                  Color(0xFF352B49),
+                ]
+              : const [
+                  _lavender,
+                  _darkPlum,
+                ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         boxShadow: [
           BoxShadow(
-            color: _plum.withValues(alpha: 0.18),
+            color: accentColor.withValues(alpha: 0.18),
             blurRadius: 18,
             offset: const Offset(0, 7),
           ),
@@ -630,13 +686,12 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
               );
             },
           ),
-
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  _darkPlum.withValues(alpha: 0.88),
-                  _darkPlum.withValues(alpha: 0.42),
+                  _darkPlum.withValues(alpha: 0.90),
+                  _darkPlum.withValues(alpha: 0.50),
                   Colors.transparent,
                 ],
                 begin: Alignment.centerLeft,
@@ -644,7 +699,6 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
               ),
             ),
           ),
-
           Padding(
             padding: const EdgeInsets.all(21),
             child: Align(
@@ -674,9 +728,7 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 13),
-
                     Text(
                       sedangEdit ? 'Perbarui Jadwal' : 'Jadwal Baru',
                       style: const TextStyle(
@@ -686,9 +738,7 @@ class _TambahJadwalScreenState extends State<TambahJadwalScreen> {
                         height: 1.2,
                       ),
                     ),
-
                     const SizedBox(height: 8),
-
                     Text(
                       sedangEdit
                           ? 'Perbarui informasi perkuliahanmu agar tetap teratur.'

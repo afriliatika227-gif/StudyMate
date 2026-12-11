@@ -6,17 +6,6 @@ import '../services/notification_service.dart';
 import 'tambah_tugas_screen.dart';
 import 'daftar_tugas_status_screen.dart';
 
-const Color _blue = Color(0xFF66527F);
-const Color _darkBlue = Color(0xFF423650);
-const Color _background = Color(0xFFFAF8FC);
-const Color _line = Color(0xFFEAE5EF);
-const Color _muted = Color(0xFF8A8193);
-
-const Color _softBlue = Color(0xFFF0EBF7);
-const Color _softPink = Color(0xFFFFF0F5);
-const Color _softMint = Color(0xFFE8F5EF);
-const Color _softPeach = Color(0xFFFFF1E5);
-
 const Color _pink = Color(0xFFD7799E);
 const Color _green = Color(0xFF36A875);
 const Color _orange = Color(0xFFE6A34D);
@@ -39,6 +28,46 @@ class _TugasScreenState extends State<TugasScreen> {
 
   String _filterStatus = 'Semua';
   String _kataKunci = '';
+
+  // WARNA YANG MENGIKUTI TEMA STUDYMATE
+
+  bool get isDark =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  Color get background =>
+      Theme.of(context).scaffoldBackgroundColor;
+
+  Color get surface =>
+      Theme.of(context).colorScheme.surface;
+
+  Color get textColor =>
+      Theme.of(context).colorScheme.onSurface;
+
+  Color get muted =>
+      Theme.of(context).colorScheme.onSurfaceVariant;
+
+  Color get line =>
+      Theme.of(context).colorScheme.outlineVariant;
+
+  Color get primary =>
+      Theme.of(context).colorScheme.primary;
+
+  Color get softBlue =>
+      isDark ? const Color(0xFF352A49) : const Color(0xFFF0EBF7);
+
+  Color get softPink =>
+      isDark ? const Color(0xFF422D3B) : const Color(0xFFFFF0F5);
+
+  Color get softMint =>
+      isDark ? const Color(0xFF293D35) : const Color(0xFFE8F5EF);
+
+  Color get softPeach =>
+      isDark ? const Color(0xFF443729) : const Color(0xFFFFF1E5);
+
+  Color get softRed =>
+      isDark ? const Color(0xFF452D32) : const Color(0xFFFFF0F0);
+
+  Color get darkBlue => textColor;
 
   @override
   void initState() {
@@ -351,14 +380,14 @@ class _TugasScreenState extends State<TugasScreen> {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(17),
         ),
-        title: const Text(
+        title: Text(
           'Ubah Status Tugas',
           style: TextStyle(
-            color: _darkBlue,
+            color: textColor,
             fontSize: 18,
             fontWeight: FontWeight.w600,
           ),
@@ -393,9 +422,9 @@ class _TugasScreenState extends State<TugasScreen> {
       ),
       title: Text(
         statusBaru,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 13,
-          color: _darkBlue,
+          color: textColor,
         ),
       ),
       onTap: () async {
@@ -439,31 +468,31 @@ class _TugasScreenState extends State<TugasScreen> {
     final konfirmasi = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(17),
         ),
-        title: const Text(
+        title: Text(
           'Hapus Tugas?',
           style: TextStyle(
-            color: _darkBlue,
+            color: textColor,
             fontSize: 18,
             fontWeight: FontWeight.w600,
           ),
         ),
         content: Text(
           'Tugas "${item['judul']}" akan dihapus.',
-          style: const TextStyle(
-            color: _muted,
+          style: TextStyle(
+            color: muted,
             fontSize: 13,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text(
+            child: Text(
               'Batal',
-              style: TextStyle(color: _muted),
+              style: TextStyle(color: muted),
             ),
           ),
           FilledButton(
@@ -510,6 +539,9 @@ class _TugasScreenState extends State<TugasScreen> {
         SnackBar(
           content: Text(pesan),
           behavior: SnackBarBehavior.floating,
+          backgroundColor: isDark
+              ? const Color(0xFF352A49)
+              : const Color(0xFF423650),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
@@ -531,11 +563,11 @@ class _TugasScreenState extends State<TugasScreen> {
   Color _latarStatus(String status) {
     switch (status) {
       case 'Selesai':
-        return _softMint;
+        return softMint;
       case 'Sedang Dikerjakan':
-        return _softPeach;
+        return softPeach;
       default:
-        return _softPink;
+        return softPink;
     }
   }
 
@@ -576,16 +608,17 @@ class _TugasScreenState extends State<TugasScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        title: const Text(
+        foregroundColor: textColor,
+        title: Text(
           'Daftar Tugas',
           style: TextStyle(
-            color: _darkBlue,
+            color: textColor,
             fontWeight: FontWeight.w600,
             fontSize: 19,
           ),
@@ -596,31 +629,31 @@ class _TugasScreenState extends State<TugasScreen> {
             width: 39,
             height: 39,
             decoration: BoxDecoration(
-              color: _softBlue,
+              color: softBlue,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.assignment_outlined,
-              color: _blue,
+              color: primary,
               size: 21,
             ),
           ),
         ],
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
           child: Divider(
             height: 1,
             thickness: 1,
-            color: _line,
+            color: line,
           ),
         ),
       ),
       body: _sedangMemuat
-          ? const Center(
-              child: CircularProgressIndicator(color: _blue),
+          ? Center(
+              child: CircularProgressIndicator(color: primary),
             )
           : RefreshIndicator(
-              color: _blue,
+              color: primary,
               onRefresh: _muatTugas,
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -630,10 +663,10 @@ class _TugasScreenState extends State<TugasScreen> {
                   const SizedBox(height: 22),
                   _ringkasanTugas(),
                   const SizedBox(height: 26),
-                  const Text(
+                  Text(
                     'Tugas Kuliah',
                     style: TextStyle(
-                      color: _darkBlue,
+                      color: textColor,
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
                     ),
@@ -664,7 +697,7 @@ class _TugasScreenState extends State<TugasScreen> {
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'fab-tugas',
         onPressed: _sedangMenyimpan ? null : _tambahTugas,
-        backgroundColor: _blue,
+        backgroundColor: primary,
         foregroundColor: Colors.white,
         elevation: 2,
         icon: _sedangMenyimpan
@@ -688,7 +721,7 @@ class _TugasScreenState extends State<TugasScreen> {
     );
   }
 
-  // HEADER DENGAN FOTO NYATA
+  // HEADER DENGAN FOTO
   Widget _headerTugas() {
     return Container(
       height: 190,
@@ -715,7 +748,7 @@ class _TugasScreenState extends State<TugasScreen> {
                 if (progress == null) return child;
 
                 return Container(
-                  color: _blue,
+                  color: primary,
                   child: const Center(
                     child: CircularProgressIndicator(
                       color: Colors.white,
@@ -725,7 +758,7 @@ class _TugasScreenState extends State<TugasScreen> {
                 );
               },
               errorBuilder: (context, error, stackTrace) {
-                return Container(color: _blue);
+                return Container(color: primary);
               },
             ),
           ),
@@ -827,7 +860,7 @@ class _TugasScreenState extends State<TugasScreen> {
             jumlah: _jumlahBelum,
             icon: Icons.pending_actions_outlined,
             warna: _orange,
-            latar: _softPeach,
+            latar: softPeach,
             onTap: () => _bukaDaftarStatus('Belum Dikerjakan'),
           ),
         ),
@@ -837,8 +870,8 @@ class _TugasScreenState extends State<TugasScreen> {
             label: 'Dikerjakan',
             jumlah: _jumlahProses,
             icon: Icons.autorenew_rounded,
-            warna: _blue,
-            latar: _softBlue,
+            warna: primary,
+            latar: softBlue,
             onTap: () => _bukaDaftarStatus('Sedang Dikerjakan'),
           ),
         ),
@@ -849,7 +882,7 @@ class _TugasScreenState extends State<TugasScreen> {
             jumlah: _jumlahSelesai,
             icon: Icons.check_circle_outline_rounded,
             warna: _green,
-            latar: _softMint,
+            latar: softMint,
             onTap: () => _bukaDaftarStatus('Selesai'),
           ),
         ),
@@ -866,7 +899,7 @@ class _TugasScreenState extends State<TugasScreen> {
     required VoidCallback onTap,
   }) {
     return Material(
-      color: Colors.white,
+      color: surface,
       borderRadius: BorderRadius.circular(13),
       child: InkWell(
         onTap: onTap,
@@ -878,7 +911,7 @@ class _TugasScreenState extends State<TugasScreen> {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(13),
-            border: Border.all(color: _line),
+            border: Border.all(color: line),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -899,8 +932,8 @@ class _TugasScreenState extends State<TugasScreen> {
               const SizedBox(height: 10),
               Text(
                 '$jumlah',
-                style: const TextStyle(
-                  color: _darkBlue,
+                style: TextStyle(
+                  color: textColor,
                   fontSize: 22,
                   fontWeight: FontWeight.w600,
                 ),
@@ -909,8 +942,8 @@ class _TugasScreenState extends State<TugasScreen> {
               Text(
                 label,
                 maxLines: 2,
-                style: const TextStyle(
-                  color: _muted,
+                style: TextStyle(
+                  color: muted,
                   fontSize: 10,
                   fontWeight: FontWeight.w500,
                 ),
@@ -924,6 +957,7 @@ class _TugasScreenState extends State<TugasScreen> {
 
   Widget _kolomPencarian() {
     return TextField(
+      style: TextStyle(color: textColor, fontSize: 13),
       onChanged: (value) {
         setState(() {
           _kataKunci = value;
@@ -931,30 +965,30 @@ class _TugasScreenState extends State<TugasScreen> {
       },
       decoration: InputDecoration(
         hintText: 'Cari judul atau mata kuliah...',
-        hintStyle: const TextStyle(
-          color: _muted,
+        hintStyle: TextStyle(
+          color: muted,
           fontSize: 12,
         ),
-        prefixIcon: const Icon(
+        prefixIcon: Icon(
           Icons.search_rounded,
-          color: _blue,
+          color: primary,
           size: 21,
         ),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: surface,
         contentPadding: const EdgeInsets.symmetric(vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(11),
-          borderSide: const BorderSide(color: _line),
+          borderSide: BorderSide(color: line),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(11),
-          borderSide: const BorderSide(color: _line),
+          borderSide: BorderSide(color: line),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(11),
-          borderSide: const BorderSide(
-            color: _blue,
+          borderSide: BorderSide(
+            color: primary,
             width: 1.4,
           ),
         ),
@@ -983,14 +1017,14 @@ class _TugasScreenState extends State<TugasScreen> {
               selected: terpilih,
               showCheckmark: false,
               labelStyle: TextStyle(
-                color: terpilih ? Colors.white : _muted,
+                color: terpilih ? Colors.white : muted,
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
               ),
-              backgroundColor: Colors.white,
-              selectedColor: _blue,
+              backgroundColor: surface,
+              selectedColor: primary,
               side: BorderSide(
-                color: terpilih ? _blue : _line,
+                color: terpilih ? primary : line,
               ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -1018,9 +1052,9 @@ class _TugasScreenState extends State<TugasScreen> {
         vertical: 30,
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: _line),
+        border: Border.all(color: line),
       ),
       child: Column(
         children: [
@@ -1035,10 +1069,10 @@ class _TugasScreenState extends State<TugasScreen> {
                 return Container(
                   width: 105,
                   height: 85,
-                  color: _softBlue,
-                  child: const Icon(
+                  color: softBlue,
+                  child: Icon(
                     Icons.assignment_outlined,
-                    color: _blue,
+                    color: primary,
                     size: 35,
                   ),
                 );
@@ -1048,8 +1082,8 @@ class _TugasScreenState extends State<TugasScreen> {
           const SizedBox(height: 16),
           Text(
             adaFilter ? 'Tugas tidak ditemukan' : 'Belum ada tugas',
-            style: const TextStyle(
-              color: _darkBlue,
+            style: TextStyle(
+              color: textColor,
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
@@ -1060,8 +1094,8 @@ class _TugasScreenState extends State<TugasScreen> {
                 ? 'Coba kata kunci atau status lainnya.'
                 : 'Tambahkan tugas kuliahmu agar deadline tidak terlewat.',
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: _muted,
+            style: TextStyle(
+              color: muted,
               fontSize: 12,
               height: 1.5,
             ),
@@ -1073,8 +1107,8 @@ class _TugasScreenState extends State<TugasScreen> {
               icon: const Icon(Icons.add_rounded, size: 18),
               label: const Text('Tambah Tugas'),
               style: OutlinedButton.styleFrom(
-                foregroundColor: _blue,
-                side: const BorderSide(color: _blue),
+                foregroundColor: primary,
+                side: BorderSide(color: primary),
               ),
             ),
           ],
@@ -1083,7 +1117,7 @@ class _TugasScreenState extends State<TugasScreen> {
     );
   }
 
-  // KARTU TUGAS DENGAN FOTO NYATA
+  // KARTU TUGAS
   Widget _tugasCard({
     required int index,
     required String judul,
@@ -1104,16 +1138,16 @@ class _TugasScreenState extends State<TugasScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 13),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: surface,
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
           color: terlambat
-              ? const Color(0xFFF0CCCC)
-              : _line,
+              ? (isDark ? const Color(0xFF754747) : const Color(0xFFF0CCCC))
+              : line,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF423650).withValues(alpha: 0.035),
+            color: darkBlue.withValues(alpha: isDark ? 0.12 : 0.035),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -1144,10 +1178,10 @@ class _TugasScreenState extends State<TugasScreen> {
                           return Container(
                             width: 65,
                             height: 65,
-                            color: _softBlue,
-                            child: const Icon(
+                            color: softBlue,
+                            child: Icon(
                               Icons.menu_book_rounded,
-                              color: _blue,
+                              color: primary,
                               size: 27,
                             ),
                           );
@@ -1163,8 +1197,8 @@ class _TugasScreenState extends State<TugasScreen> {
                             judul,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: _darkBlue,
+                            style: TextStyle(
+                              color: textColor,
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
                               height: 1.4,
@@ -1175,8 +1209,8 @@ class _TugasScreenState extends State<TugasScreen> {
                             mataKuliah,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: _muted,
+                            style: TextStyle(
+                              color: muted,
                               fontSize: 11,
                             ),
                           ),
@@ -1216,9 +1250,9 @@ class _TugasScreenState extends State<TugasScreen> {
                         ],
                       ),
                     ),
-                    const Icon(
+                    Icon(
                       Icons.chevron_right_rounded,
-                      color: _muted,
+                      color: muted,
                       size: 22,
                     ),
                   ],
@@ -1231,9 +1265,7 @@ class _TugasScreenState extends State<TugasScreen> {
                     vertical: 11,
                   ),
                   decoration: BoxDecoration(
-                    color: terlambat
-                        ? const Color(0xFFFFF0F0)
-                        : _background,
+                    color: terlambat ? softRed : background,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(
@@ -1243,7 +1275,7 @@ class _TugasScreenState extends State<TugasScreen> {
                             ? Icons.warning_amber_rounded
                             : Icons.calendar_month_rounded,
                         size: 18,
-                        color: terlambat ? _red : _blue,
+                        color: terlambat ? _red : primary,
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -1255,7 +1287,7 @@ class _TugasScreenState extends State<TugasScreen> {
                                   ? 'Deadline terlewat'
                                   : 'Batas Pengumpulan',
                               style: TextStyle(
-                                color: terlambat ? _red : _muted,
+                                color: terlambat ? _red : muted,
                                 fontSize: 10,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -1265,7 +1297,7 @@ class _TugasScreenState extends State<TugasScreen> {
                               '$deadline'
                               '${waktuDeadline.isNotEmpty ? ' • $waktuDeadline' : ''}',
                               style: TextStyle(
-                                color: terlambat ? _red : _darkBlue,
+                                color: terlambat ? _red : textColor,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -1273,10 +1305,10 @@ class _TugasScreenState extends State<TugasScreen> {
                           ],
                         ),
                       ),
-                      const Text(
+                      Text(
                         'Detail',
                         style: TextStyle(
-                          color: _blue,
+                          color: primary,
                           fontSize: 10,
                           fontWeight: FontWeight.w600,
                         ),
@@ -1292,6 +1324,7 @@ class _TugasScreenState extends State<TugasScreen> {
     );
   }
 
+  // DETAIL TUGAS
   void _detailTugas(int index) {
     if (index < 0 || index >= tugas.length) return;
 
@@ -1302,23 +1335,23 @@ class _TugasScreenState extends State<TugasScreen> {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(17),
         ),
-        title: const Row(
+        title: Row(
           children: [
             Icon(
               Icons.assignment_outlined,
-              color: _blue,
+              color: primary,
               size: 22,
             ),
-            SizedBox(width: 9),
+            const SizedBox(width: 9),
             Expanded(
               child: Text(
                 'Detail Tugas',
                 style: TextStyle(
-                  color: _darkBlue,
+                  color: textColor,
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
                 ),
@@ -1333,8 +1366,8 @@ class _TugasScreenState extends State<TugasScreen> {
             children: [
               Text(
                 item['judul'] ?? '',
-                style: const TextStyle(
-                  color: _darkBlue,
+                style: TextStyle(
+                  color: textColor,
                   fontSize: 17,
                   fontWeight: FontWeight.w600,
                 ),
@@ -1379,9 +1412,9 @@ class _TugasScreenState extends State<TugasScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text(
+            child: Text(
               'Tutup',
-              style: TextStyle(color: _muted),
+              style: TextStyle(color: muted),
             ),
           ),
           TextButton(
@@ -1400,7 +1433,7 @@ class _TugasScreenState extends State<TugasScreen> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: _blue,
+              backgroundColor: primary,
               foregroundColor: Colors.white,
               elevation: 0,
             ),
@@ -1425,25 +1458,25 @@ class _TugasScreenState extends State<TugasScreen> {
             width: 82,
             child: Text(
               title,
-              style: const TextStyle(
-                color: _muted,
+              style: TextStyle(
+                color: muted,
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
               ),
             ),
           ),
-          const Text(
+          Text(
             ': ',
             style: TextStyle(
-              color: _muted,
+              color: muted,
               fontSize: 11,
             ),
           ),
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(
-                color: _darkBlue,
+              style: TextStyle(
+                color: textColor,
                 fontSize: 12,
                 height: 1.5,
               ),

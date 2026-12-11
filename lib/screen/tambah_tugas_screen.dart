@@ -4,11 +4,7 @@ import '../database/database_helper.dart';
 
 const Color _plum = Color(0xFF66527F);
 const Color _darkPlum = Color(0xFF423650);
-const Color _lavender = Color(0xFFF3EFF8);
 const Color _pink = Color(0xFFD7799E);
-const Color _background = Color(0xFFFAF8FC);
-const Color _line = Color(0xFFEAE5EF);
-const Color _muted = Color(0xFF8B8494);
 
 class TambahTugasScreen extends StatefulWidget {
   final Map<String, String>? dataEdit;
@@ -42,6 +38,38 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
   String? pesanErrorMataKuliah;
 
   bool get sedangEdit => widget.dataEdit != null;
+
+  // Warna menyesuaikan Light Mode dan Dark Mode.
+  bool get isDark =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  Color get background => isDark
+      ? const Color(0xFF171421)
+      : const Color(0xFFFAF8FC);
+
+  Color get cardColor => isDark
+      ? const Color(0xFF242033)
+      : Colors.white;
+
+  Color get textColor => isDark
+      ? const Color(0xFFF3EFFA)
+      : _darkPlum;
+
+  Color get mutedColor => isDark
+      ? const Color(0xFFB5ADc4)
+      : const Color(0xFF8B8494);
+
+  Color get lineColor => isDark
+      ? const Color(0xFF40384F)
+      : const Color(0xFFEAE5EF);
+
+  Color get accentColor => isDark
+      ? const Color(0xFFB99AE8)
+      : _plum;
+
+  Color get softAccent => isDark
+      ? const Color(0xFF342B45)
+      : const Color(0xFFF3EFF8);
 
   @override
   void initState() {
@@ -121,24 +149,24 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
             : null;
 
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: background,
       appBar: AppBar(
         title: Text(
           sedangEdit ? 'Edit Tugas' : 'Tambah Tugas',
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 18,
-            color: _darkPlum,
+            color: textColor,
           ),
         ),
-        backgroundColor: Colors.white,
-        foregroundColor: _darkPlum,
+        backgroundColor: cardColor,
+        foregroundColor: textColor,
         elevation: 0,
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
           child: Divider(
             height: 1,
-            color: _line,
+            color: lineColor,
           ),
         ),
       ),
@@ -160,6 +188,7 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
               TextField(
                 controller: judulController,
                 textInputAction: TextInputAction.next,
+                style: TextStyle(color: textColor),
                 decoration: _inputDecoration(
                   'Masukkan judul tugas',
                   Icons.assignment_outlined,
@@ -173,6 +202,11 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
               DropdownButtonFormField<String>(
                 isExpanded: true,
                 initialValue: mataKuliahTerpilih,
+                style: TextStyle(
+                  color: textColor,
+                  fontSize: 14,
+                ),
+                dropdownColor: cardColor,
                 decoration: _inputDecoration(
                   'Pilih mata kuliah',
                   Icons.menu_book_outlined,
@@ -199,10 +233,10 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
 
               if (sedangMemuatMataKuliah) ...[
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'Memuat daftar mata kuliah...',
                   style: TextStyle(
-                    color: _muted,
+                    color: mutedColor,
                     fontSize: 12,
                   ),
                 ),
@@ -210,9 +244,9 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
 
               if (pesanErrorMataKuliah != null) ...[
                 const SizedBox(height: 8),
-                Text(
-                  pesanErrorMataKuliah!,
-                  style: const TextStyle(
+                const Text(
+                  'Gagal memuat mata kuliah.',
+                  style: TextStyle(
                     color: Colors.red,
                     fontSize: 12,
                   ),
@@ -227,7 +261,7 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
                   icon: const Icon(Icons.refresh),
                   label: const Text('Coba lagi'),
                   style: TextButton.styleFrom(
-                    foregroundColor: _plum,
+                    foregroundColor: accentColor,
                   ),
                 ),
               ],
@@ -252,6 +286,7 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
               TextField(
                 controller: deskripsiController,
                 maxLines: 4,
+                style: TextStyle(color: textColor),
                 decoration: _inputDecoration(
                   'Masukkan deskripsi tugas',
                   Icons.description_outlined,
@@ -287,6 +322,11 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
                 ].contains(status)
                     ? status
                     : 'Belum Dikerjakan',
+                style: TextStyle(
+                  color: textColor,
+                  fontSize: 14,
+                ),
+                dropdownColor: cardColor,
                 decoration: _inputDecoration(
                   'Pilih status',
                   Icons.check_circle_outline,
@@ -343,7 +383,7 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _plum,
+                    backgroundColor: accentColor,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -395,9 +435,9 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  _darkPlum.withOpacity(0.94),
-                  _darkPlum.withOpacity(0.65),
-                  _darkPlum.withOpacity(0.2),
+                  _darkPlum.withValues(alpha: 0.94),
+                  _darkPlum.withValues(alpha: 0.65),
+                  _darkPlum.withValues(alpha: 0.2),
                 ],
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
@@ -451,8 +491,8 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
   Widget _labelBagian(String text) {
     return Text(
       text,
-      style: const TextStyle(
-        color: _darkPlum,
+      style: TextStyle(
+        color: textColor,
         fontSize: 16,
         fontWeight: FontWeight.bold,
       ),
@@ -462,10 +502,10 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
   Widget _label(String text) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 13,
         fontWeight: FontWeight.w600,
-        color: _darkPlum,
+        color: textColor,
       ),
     );
   }
@@ -476,33 +516,33 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
   ) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(
-        color: _muted,
+      hintStyle: TextStyle(
+        color: mutedColor,
         fontSize: 12,
       ),
       prefixIcon: Icon(
         icon,
-        color: _plum,
+        color: accentColor,
         size: 19,
       ),
       filled: true,
-      fillColor: Colors.white,
+      fillColor: cardColor,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: 14,
         vertical: 15,
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: _line),
+        borderSide: BorderSide(color: lineColor),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: _line),
+        borderSide: BorderSide(color: lineColor),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: _plum,
+        borderSide: BorderSide(
+          color: accentColor,
           width: 1.3,
         ),
       ),
@@ -519,15 +559,15 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
           vertical: 16,
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: cardColor,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: _line),
+          border: Border.all(color: lineColor),
         ),
         child: Row(
           children: [
-            const Icon(
+            Icon(
               Icons.calendar_today_outlined,
-              color: _plum,
+              color: accentColor,
               size: 19,
             ),
             const SizedBox(width: 8),
@@ -541,8 +581,8 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: tanggalDeadline == null
-                      ? _muted
-                      : _darkPlum,
+                      ? mutedColor
+                      : textColor,
                   fontSize: 12,
                 ),
               ),
@@ -563,9 +603,9 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
           vertical: 16,
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: cardColor,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: _line),
+          border: Border.all(color: lineColor),
         ),
         child: Row(
           children: [
@@ -583,8 +623,8 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: waktuDeadline == null
-                      ? _muted
-                      : _darkPlum,
+                      ? mutedColor
+                      : textColor,
                   fontSize: 12,
                 ),
               ),
@@ -614,13 +654,15 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
       firstDate: hariIni,
       lastDate: DateTime(2035),
       builder: (context, child) {
+        final theme = Theme.of(context);
+
         return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: _plum,
+          data: theme.copyWith(
+            colorScheme: theme.colorScheme.copyWith(
+              primary: accentColor,
               onPrimary: Colors.white,
-              surface: Colors.white,
-              onSurface: _darkPlum,
+              surface: cardColor,
+              onSurface: textColor,
             ),
           ),
           child: child!,
@@ -640,13 +682,15 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
       context: context,
       initialTime: waktuDeadline ?? TimeOfDay.now(),
       builder: (context, child) {
+        final theme = Theme.of(context);
+
         return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: _plum,
+          data: theme.copyWith(
+            colorScheme: theme.colorScheme.copyWith(
+              primary: accentColor,
               onPrimary: Colors.white,
-              surface: Colors.white,
-              onSurface: _darkPlum,
+              surface: cardColor,
+              onSurface: textColor,
             ),
           ),
           child: child!,
@@ -731,7 +775,9 @@ class _TambahTugasScreenState extends State<TambahTugasScreen> {
       SnackBar(
         content: Text(pesan),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: _darkPlum,
+        backgroundColor: isDark
+            ? const Color(0xFF342B45)
+            : _darkPlum,
       ),
     );
   }

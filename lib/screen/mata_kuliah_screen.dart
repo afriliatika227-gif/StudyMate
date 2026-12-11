@@ -3,17 +3,10 @@ import 'package:flutter/material.dart';
 import '../database/database_helper.dart';
 import 'tambah_mata_kuliah_screen.dart';
 
+// WARNA AKSEN STUDYMATE
 const Color _plum = Color(0xFF66527F);
-const Color _darkPlum = Color(0xFF423650);
-const Color _lavender = Color(0xFFEDE6F6);
-const Color _softLavender = Color(0xFFF6F2FA);
 const Color _pink = Color(0xFFD98EAD);
-const Color _softPink = Color(0xFFFAEDF2);
 const Color _peach = Color(0xFFE8AC91);
-const Color _softPeach = Color(0xFFFFF1E9);
-const Color _background = Color(0xFFFAF8FC);
-const Color _line = Color(0xFFECE6F0);
-const Color _muted = Color(0xFF92899B);
 const Color _green = Color(0xFF79A995);
 
 class MataKuliahScreen extends StatefulWidget {
@@ -28,6 +21,51 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
 
   List<Map<String, dynamic>> mataKuliah = [];
   bool isLoading = true;
+
+  // MENGIKUTI TEMA APLIKASI
+  bool get isDark =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  Color get background =>
+      Theme.of(context).scaffoldBackgroundColor;
+
+  Color get surface =>
+      Theme.of(context).colorScheme.surface;
+
+  Color get textColor =>
+      Theme.of(context).colorScheme.onSurface;
+
+  Color get muted =>
+      Theme.of(context).colorScheme.onSurfaceVariant;
+
+  Color get line =>
+      Theme.of(context).colorScheme.outlineVariant;
+
+  Color get plum =>
+      Theme.of(context).colorScheme.primary;
+
+  Color get lavender => isDark
+      ? const Color(0xFF352A49)
+      : const Color(0xFFEDE6F6);
+
+  Color get softLavender => isDark
+      ? const Color(0xFF2B2437)
+      : const Color(0xFFF6F2FA);
+
+  Color get softPink => isDark
+      ? const Color(0xFF422D3B)
+      : const Color(0xFFFAEDF2);
+
+  Color get softPeach => isDark
+      ? const Color(0xFF443729)
+      : const Color(0xFFFFF1E9);
+
+  Color get softGreen => isDark
+      ? const Color(0xFF293D35)
+      : const Color(0xFFEDF6F1);
+
+  Color get darkPlum =>
+      Theme.of(context).colorScheme.onSurface;
 
   @override
   void initState() {
@@ -47,6 +85,7 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
       });
     } catch (e) {
       if (!mounted) return;
+
       setState(() => isLoading = false);
       _showSnackBar('Gagal memuat mata kuliah.');
     }
@@ -55,60 +94,68 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: background,
+
       appBar: AppBar(
-        backgroundColor: _background,
+        backgroundColor: background,
+        foregroundColor: textColor,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
+
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: const Icon(
-            Icons.arrow_back_rounded,
-            color: _darkPlum,
-          ),
+          icon: const Icon(Icons.arrow_back_rounded),
         ),
-        title: const Text(
+
+        title: Text(
           'Mata Kuliah',
           style: TextStyle(
-            color: _darkPlum,
+            color: textColor,
             fontSize: 19,
             fontWeight: FontWeight.w700,
           ),
         ),
       ),
+
       body: isLoading
-          ? const Center(
-              child: CircularProgressIndicator(color: _plum),
+          ? Center(
+              child: CircularProgressIndicator(color: plum),
             )
           : RefreshIndicator(
-              color: _plum,
+              color: plum,
               onRefresh: _loadMataKuliah,
+
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 110),
+
                 children: [
                   _header(),
+
                   const SizedBox(height: 25),
+
                   _summary(),
+
                   const SizedBox(height: 28),
 
                   Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Text(
                           'Daftar Perkuliahan',
                           style: TextStyle(
-                            color: _darkPlum,
+                            color: textColor,
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
+
                       Text(
                         '${mataKuliah.length} mata kuliah',
-                        style: const TextStyle(
-                          color: _muted,
+                        style: TextStyle(
+                          color: muted,
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
                         ),
@@ -118,10 +165,10 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
 
                   const SizedBox(height: 5),
 
-                  const Text(
+                  Text(
                     'Semua mata kuliah yang sedang kamu pelajari.',
                     style: TextStyle(
-                      color: _muted,
+                      color: muted,
                       fontSize: 12,
                     ),
                   ),
@@ -141,13 +188,15 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
                 ],
               ),
             ),
+
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'fab-mata-kuliah',
         onPressed: _tambahMataKuliah,
-        backgroundColor: _plum,
+        backgroundColor: plum,
         foregroundColor: Colors.white,
         elevation: 3,
         icon: const Icon(Icons.add_rounded),
+
         label: const Text(
           'Tambah Mata Kuliah',
           style: TextStyle(
@@ -159,59 +208,63 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
     );
   }
 
-  // HEADER FOTO BUKU FULL BACKGROUND
+  // HEADER FOTO BUKU
   Widget _header() {
     return Container(
       height: 220,
       width: double.infinity,
+
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(23),
+
         boxShadow: [
           BoxShadow(
-            color: _plum.withValues(alpha: 0.17),
+            color: plum.withValues(alpha: 0.17),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
         ],
       ),
+
       child: ClipRRect(
         borderRadius: BorderRadius.circular(23),
+
         child: Stack(
           fit: StackFit.expand,
+
           children: [
-            // FOTO MEMENUHI SELURUH BANNER
             Image.network(
               'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1000',
               fit: BoxFit.cover,
               alignment: Alignment.center,
+
               loadingBuilder: (context, child, progress) {
                 if (progress == null) return child;
 
                 return Container(
-                  color: _softLavender,
-                  child: const Center(
+                  color: softLavender,
+                  child: Center(
                     child: CircularProgressIndicator(
-                      color: _plum,
+                      color: plum,
                       strokeWidth: 2,
                     ),
                   ),
                 );
               },
+
               errorBuilder: (context, error, stackTrace) {
                 return Container(
-                  color: _lavender,
-                  child: const Center(
-                    child: Icon(
-                      Icons.menu_book_rounded,
-                      color: _plum,
-                      size: 45,
-                    ),
+                  color: lavender,
+                  child: Icon(
+                    Icons.menu_book_rounded,
+                    color: plum,
+                    size: 45,
                   ),
                 );
               },
             ),
 
-            // GRADASI AGAR TULISAN TERBACA
+            // GRADASI FOTO
             Container(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
@@ -227,14 +280,16 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
               ),
             ),
 
-            // TULISAN DI ATAS FOTO
+            // TULISAN BANNER
             const Positioned(
               left: 20,
               right: 20,
               bottom: 20,
+
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
+
                 children: [
                   Text(
                     'Ruang Belajarmu',
@@ -252,7 +307,9 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
                       ],
                     ),
                   ),
+
                   SizedBox(height: 9),
+
                   Text(
                     'Atur mata kuliah, kenali setiap materi, '
                     'dan jalani perkuliahan dengan lebih terarah.',
@@ -268,7 +325,9 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
                       ],
                     ),
                   ),
+
                   SizedBox(height: 13),
+
                   Row(
                     children: [
                       Icon(
@@ -276,7 +335,9 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
                         color: Color(0xFFFFD9E8),
                         size: 15,
                       ),
+
                       SizedBox(width: 6),
+
                       Text(
                         'Belajar lebih terorganisir',
                         style: TextStyle(
@@ -300,43 +361,52 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
   Widget _summary() {
     return Container(
       padding: const EdgeInsets.all(18),
+
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: surface,
         borderRadius: BorderRadius.circular(19),
-        border: Border.all(color: _line),
+        border: Border.all(color: line),
       ),
+
       child: Row(
         children: [
           Container(
             width: 49,
             height: 49,
+
             decoration: BoxDecoration(
-              color: _softLavender,
+              color: softLavender,
               borderRadius: BorderRadius.circular(15),
             ),
-            child: const Icon(
+
+            child: Icon(
               Icons.library_books_rounded,
-              color: _plum,
+              color: plum,
               size: 25,
             ),
           ),
+
           const SizedBox(width: 14),
+
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+
               children: [
-                const Text(
+                Text(
                   'Total Mata Kuliah',
                   style: TextStyle(
-                    color: _muted,
+                    color: muted,
                     fontSize: 11,
                   ),
                 ),
+
                 const SizedBox(height: 4),
+
                 Text(
                   '${mataKuliah.length} Mata Kuliah',
-                  style: const TextStyle(
-                    color: _darkPlum,
+                  style: TextStyle(
+                    color: textColor,
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                   ),
@@ -344,15 +414,18 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
               ],
             ),
           ),
+
           Container(
             padding: const EdgeInsets.symmetric(
               horizontal: 11,
               vertical: 8,
             ),
+
             decoration: BoxDecoration(
-              color: _softPink,
+              color: softPink,
               borderRadius: BorderRadius.circular(11),
             ),
+
             child: const Row(
               children: [
                 Icon(
@@ -360,7 +433,9 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
                   size: 13,
                   color: _pink,
                 ),
+
                 SizedBox(width: 5),
+
                 Text(
                   'Akademik',
                   style: TextStyle(
@@ -381,46 +456,56 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
   Widget _emptyState() {
     return Container(
       margin: const EdgeInsets.only(top: 5),
+
       padding: const EdgeInsets.symmetric(
         horizontal: 22,
         vertical: 35,
       ),
+
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _line),
+        border: Border.all(color: line),
       ),
+
       child: Column(
         children: [
           Container(
             width: 75,
             height: 75,
+
             decoration: BoxDecoration(
-              color: _softLavender,
+              color: softLavender,
               borderRadius: BorderRadius.circular(23),
             ),
-            child: const Icon(
+
+            child: Icon(
               Icons.menu_book_rounded,
-              color: _plum,
+              color: plum,
               size: 37,
             ),
           ),
+
           const SizedBox(height: 18),
-          const Text(
+
+          Text(
             'Belum Ada Mata Kuliah',
             style: TextStyle(
-              color: _darkPlum,
+              color: textColor,
               fontSize: 16,
               fontWeight: FontWeight.w700,
             ),
           ),
+
           const SizedBox(height: 8),
-          const Text(
+
+          Text(
             'Yuk, tambahkan mata kuliahmu agar semua '
             'aktivitas perkuliahan lebih mudah diatur.',
             textAlign: TextAlign.center,
+
             style: TextStyle(
-              color: _muted,
+              color: muted,
               fontSize: 12,
               height: 1.6,
             ),
@@ -443,10 +528,10 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
     ];
 
     final backgrounds = [
-      _softLavender,
-      _softPink,
-      _softPeach,
-      const Color(0xFFEDF6F1),
+      softLavender,
+      softPink,
+      softPeach,
+      softGreen,
     ];
 
     final accent = colors[index % colors.length];
@@ -454,67 +539,86 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 13),
+
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: _line),
+        border: Border.all(color: line),
+
         boxShadow: [
           BoxShadow(
-            color: _darkPlum.withValues(alpha: 0.035),
+            color: Colors.black.withValues(
+              alpha: isDark ? 0.12 : 0.035,
+            ),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
         ],
       ),
+
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(18),
+
         child: InkWell(
           onTap: () => _lihatDetail(index),
           borderRadius: BorderRadius.circular(18),
+
           child: Padding(
             padding: const EdgeInsets.all(16),
+
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
+
               children: [
                 Container(
                   width: 51,
                   height: 56,
+
                   decoration: BoxDecoration(
                     color: tileColor,
                     borderRadius: BorderRadius.circular(15),
                   ),
+
                   child: Icon(
                     Icons.menu_book_rounded,
                     color: accent,
                     size: 26,
                   ),
                 ),
+
                 const SizedBox(width: 14),
+
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+
                     children: [
                       Text(
                         (mk['course_name'] ?? 'Tanpa nama').toString(),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: _darkPlum,
+
+                        style: TextStyle(
+                          color: textColor,
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           height: 1.35,
                         ),
                       ),
+
                       const SizedBox(height: 5),
+
                       Text(
                         (mk['course_code'] ?? '-').toString(),
-                        style: const TextStyle(
-                          color: _muted,
+                        style: TextStyle(
+                          color: muted,
                           fontSize: 11,
                         ),
                       ),
+
                       const SizedBox(height: 10),
+
                       Row(
                         children: [
                           Icon(
@@ -522,32 +626,40 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
                             size: 14,
                             color: accent,
                           ),
+
                           const SizedBox(width: 5),
+
                           Expanded(
                             child: Text(
                               (mk['lecturer_name'] ?? '-').toString(),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: _muted,
+
+                              style: TextStyle(
+                                color: muted,
                                 fontSize: 11,
                               ),
                             ),
                           ),
                         ],
                       ),
+
                       const SizedBox(height: 9),
+
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 9,
                           vertical: 5,
                         ),
+
                         decoration: BoxDecoration(
                           color: tileColor,
                           borderRadius: BorderRadius.circular(8),
                         ),
+
                         child: Text(
                           'Semester ${mk['semester'] ?? '-'}',
+
                           style: TextStyle(
                             color: accent,
                             fontSize: 10,
@@ -558,10 +670,12 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
                     ],
                   ),
                 ),
+
                 const SizedBox(width: 5),
-                const Icon(
+
+                Icon(
                   Icons.chevron_right_rounded,
-                  color: _muted,
+                  color: muted,
                   size: 22,
                 ),
               ],
@@ -578,46 +692,58 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
 
     showDialog<void>(
       context: context,
+
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
+
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
-        title: const Row(
+
+        title: Row(
           children: [
             Icon(
               Icons.menu_book_rounded,
-              color: _plum,
+              color: plum,
               size: 23,
             ),
-            SizedBox(width: 9),
-            Text(
-              'Detail Mata Kuliah',
-              style: TextStyle(
-                color: _darkPlum,
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
+
+            const SizedBox(width: 9),
+
+            Expanded(
+              child: Text(
+                'Detail Mata Kuliah',
+                style: TextStyle(
+                  color: textColor,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ],
         ),
+
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
+
             children: [
               _detailItem(
                 'Nama Mata Kuliah',
                 (mk['course_name'] ?? '-').toString(),
               ),
+
               _detailItem(
                 'Kode Mata Kuliah',
                 (mk['course_code'] ?? '-').toString(),
               ),
+
               _detailItem(
                 'Nama Dosen',
                 (mk['lecturer_name'] ?? '-').toString(),
               ),
+
               _detailItem(
                 'Semester',
                 (mk['semester'] ?? '-').toString(),
@@ -625,38 +751,48 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
             ],
           ),
         ),
+
         actionsPadding: const EdgeInsets.fromLTRB(12, 0, 12, 14),
+
         actions: [
           TextButton.icon(
             onPressed: () {
               Navigator.pop(dialogContext);
               _editMataKuliah(index);
             },
+
             icon: const Icon(Icons.edit_outlined, size: 16),
             label: const Text('Edit'),
+
             style: TextButton.styleFrom(
-              foregroundColor: _plum,
+              foregroundColor: plum,
             ),
           ),
+
           TextButton.icon(
             onPressed: () {
               Navigator.pop(dialogContext);
               _konfirmasiHapus(index);
             },
+
             icon: const Icon(
               Icons.delete_outline_rounded,
               size: 16,
             ),
+
             label: const Text('Hapus'),
+
             style: TextButton.styleFrom(
               foregroundColor: Colors.red,
             ),
           ),
+
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text(
+
+            child: Text(
               'Tutup',
-              style: TextStyle(color: _muted),
+              style: TextStyle(color: muted),
             ),
           ),
         ],
@@ -670,25 +806,30 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
+
       decoration: BoxDecoration(
-        color: _softLavender,
+        color: softLavender,
         borderRadius: BorderRadius.circular(11),
       ),
+
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+
         children: [
           Text(
             label,
-            style: const TextStyle(
-              color: _muted,
+            style: TextStyle(
+              color: muted,
               fontSize: 11,
             ),
           ),
+
           const SizedBox(height: 5),
+
           Text(
             value,
-            style: const TextStyle(
-              color: _darkPlum,
+            style: TextStyle(
+              color: textColor,
               fontSize: 13,
               fontWeight: FontWeight.w600,
             ),
@@ -702,6 +843,7 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
   Future<void> _tambahMataKuliah() async {
     final result = await Navigator.push<Map<String, String>>(
       context,
+
       MaterialPageRoute(
         builder: (_) => const TambahMataKuliahScreen(),
       ),
@@ -720,9 +862,11 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
       await _loadMataKuliah();
 
       if (!mounted) return;
+
       _showSnackBar('Mata kuliah berhasil ditambahkan.');
     } catch (e) {
       if (!mounted) return;
+
       _showSnackBar('Gagal menambahkan mata kuliah.');
     }
   }
@@ -740,6 +884,7 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
 
     final result = await Navigator.push<Map<String, String>>(
       context,
+
       MaterialPageRoute(
         builder: (_) => TambahMataKuliahScreen(
           dataEdit: dataLama,
@@ -763,9 +908,11 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
       await _loadMataKuliah();
 
       if (!mounted) return;
+
       _showSnackBar('Mata kuliah berhasil diperbarui.');
     } catch (e) {
       if (!mounted) return;
+
       _showSnackBar('Gagal memperbarui mata kuliah.');
     }
   }
@@ -776,47 +923,58 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
 
     final konfirmasi = await showDialog<bool>(
       context: context,
+
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
+
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(19),
         ),
-        title: const Text(
+
+        title: Text(
           'Hapus Mata Kuliah?',
           style: TextStyle(
-            color: _darkPlum,
+            color: textColor,
             fontSize: 17,
             fontWeight: FontWeight.w700,
           ),
         ),
+
         content: Text(
           'Mata kuliah "${mk['course_name']}" akan dihapus. '
           'Apakah kamu yakin?',
-          style: const TextStyle(
-            color: _muted,
+
+          style: TextStyle(
+            color: muted,
             fontSize: 13,
             height: 1.5,
           ),
         ),
+
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text(
+
+            child: Text(
               'Batal',
-              style: TextStyle(color: _muted),
+              style: TextStyle(color: muted),
             ),
           ),
+
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: const Color(0xFFD56F8F),
               foregroundColor: Colors.white,
               elevation: 0,
+
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
+
             onPressed: () => Navigator.pop(dialogContext, true),
+
             child: const Text('Ya, Hapus'),
           ),
         ],
@@ -827,17 +985,20 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
 
     try {
       await _db.deleteCourse(mk['course_id'] as int);
+
       await _loadMataKuliah();
 
       if (!mounted) return;
+
       _showSnackBar('Mata kuliah berhasil dihapus.');
     } catch (e) {
       if (!mounted) return;
+
       _showSnackBar('Gagal menghapus mata kuliah.');
     }
   }
 
-  // NOTIFIKASI
+  // SNACKBAR
   void _showSnackBar(String message) {
     if (!mounted) return;
 
@@ -847,10 +1008,14 @@ class _MataKuliahScreenState extends State<MataKuliahScreen> {
         SnackBar(
           content: Text(message),
           behavior: SnackBarBehavior.floating,
+
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          backgroundColor: _darkPlum,
+
+          backgroundColor: isDark
+              ? const Color(0xFF49385F)
+              : const Color(0xFF423650),
         ),
       );
   }

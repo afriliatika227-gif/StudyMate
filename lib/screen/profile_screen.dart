@@ -6,16 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data_diri_screen.dart';
+import 'pengaturan_screen.dart';
 
 const Color _plum = Color(0xFF66527F);
 const Color _darkPlum = Color(0xFF423650);
-const Color _background = Color(0xFFFAF8FC);
-const Color _line = Color(0xFFEAE5EF);
-const Color _muted = Color(0xFF8B8494);
 const Color _pink = Color(0xFFD7799E);
-const Color _softLavender = Color(0xFFF0EBF7);
-const Color _softPink = Color(0xFFFFF0F5);
-const Color _softMint = Color(0xFFE8F5EF);
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -29,13 +24,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Uint8List? fotoProfil;
   bool isLoading = true;
 
+  bool get isDark =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  Color get background =>
+      Theme.of(context).scaffoldBackgroundColor;
+
+  Color get cardColor =>
+      Theme.of(context).cardColor;
+
+  Color get textColor =>
+      Theme.of(context).colorScheme.onSurface;
+
+  Color get mutedColor => isDark
+      ? const Color(0xFFB7AFC5)
+      : const Color(0xFF8B8494);
+
+  Color get lineColor => isDark
+      ? const Color(0xFF3B344B)
+      : const Color(0xFFEAE5EF);
+
+  Color get softLavender => isDark
+      ? const Color(0xFF352B45)
+      : const Color(0xFFF0EBF7);
+
+  Color get softPink => isDark
+      ? const Color(0xFF422D3A)
+      : const Color(0xFFFFF0F5);
+
+  Color get softMint => isDark
+      ? const Color(0xFF263D35)
+      : const Color(0xFFE8F5EF);
+
   @override
   void initState() {
     super.initState();
     _loadProfile();
   }
 
-  // Memuat nama dan foto profil dari penyimpanan lokal.
   Future<void> _loadProfile() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -76,35 +102,35 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return const Scaffold(
-        backgroundColor: _background,
-        body: Center(
+      return Scaffold(
+        backgroundColor: background,
+        body: const Center(
           child: CircularProgressIndicator(color: _plum),
         ),
       );
     }
 
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: cardColor,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
-        title: const Text(
+        title: Text(
           'Profile Saya',
           style: TextStyle(
-            color: _darkPlum,
+            color: textColor,
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
         ),
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
           child: Divider(
             height: 1,
             thickness: 1,
-            color: _line,
+            color: lineColor,
           ),
         ),
       ),
@@ -126,10 +152,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
               const SizedBox(width: 9),
-              const Text(
+              Text(
                 'Akun Saya',
                 style: TextStyle(
-                  color: _darkPlum,
+                  color: textColor,
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
                 ),
@@ -143,8 +169,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             icon: Icons.person_outline_rounded,
             title: 'Data Diri',
             subtitle: 'Lihat dan ubah informasi diri',
-            color: _softLavender,
-            iconColor: _plum,
+            color: softLavender,
+            iconColor: isDark
+                ? const Color(0xFFC6A9F0)
+                : _plum,
             onTap: _openDataDiri,
           ),
 
@@ -154,7 +182,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             icon: Icons.settings_outlined,
             title: 'Pengaturan',
             subtitle: 'Atur preferensi aplikasi',
-            color: _softPink,
+            color: softPink,
             iconColor: _pink,
             onTap: _openSettings,
           ),
@@ -165,7 +193,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             icon: Icons.auto_awesome_outlined,
             title: 'Tentang StudyMate',
             subtitle: 'Kenali aplikasi StudyMate',
-            color: _softMint,
+            color: softMint,
             iconColor: const Color(0xFF36A875),
             onTap: () {
               _showInfo(
@@ -185,23 +213,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // Header profil.
   Widget _buildProfileHeader() {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(20, 26, 20, 24),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [
-            Color(0xFFF0EBF7),
-            Color(0xFFFFF5F8),
-          ],
+        gradient: LinearGradient(
+          colors: isDark
+              ? const [
+                  Color(0xFF352B45),
+                  Color(0xFF3D2938),
+                ]
+              : const [
+                  Color(0xFFF0EBF7),
+                  Color(0xFFFFF5F8),
+                ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(19),
         border: Border.all(
-          color: const Color(0xFFE8DFEF),
+          color: lineColor,
         ),
       ),
       child: Column(
@@ -212,7 +244,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: cardColor,
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
@@ -224,15 +256,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 child: CircleAvatar(
                   radius: 49,
-                  backgroundColor: const Color(0xFFE8DFEF),
+                  backgroundColor: softLavender,
                   backgroundImage: fotoProfil != null
                       ? MemoryImage(fotoProfil!)
                       : null,
                   child: fotoProfil == null
-                      ? const Icon(
+                      ? Icon(
                           Icons.person_rounded,
                           size: 53,
-                          color: _plum,
+                          color: isDark
+                              ? const Color(0xFFC6A9F0)
+                              : _plum,
                         )
                       : null,
                 ),
@@ -247,7 +281,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     color: _plum,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: Colors.white,
+                      color: cardColor,
                       width: 2,
                     ),
                   ),
@@ -266,8 +300,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Text(
             nama,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: _darkPlum,
+            style: TextStyle(
+              color: textColor,
               fontSize: 21,
               fontWeight: FontWeight.bold,
             ),
@@ -281,22 +315,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
               vertical: 6,
             ),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: cardColor,
               borderRadius: BorderRadius.circular(20),
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   Icons.school_rounded,
-                  color: _plum,
+                  color: isDark
+                      ? const Color(0xFFC6A9F0)
+                      : _plum,
                   size: 14,
                 ),
-                SizedBox(width: 6),
+                const SizedBox(width: 6),
                 Text(
                   'Mahasiswa',
                   style: TextStyle(
-                    color: _plum,
+                    color: isDark
+                        ? const Color(0xFFC6A9F0)
+                        : _plum,
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                   ),
@@ -307,11 +345,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           const SizedBox(height: 15),
 
-          const Text(
+          Text(
             'Terus bertumbuh, satu langkah setiap hari.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: _darkPlum,
+              color: textColor,
               fontSize: 12,
               height: 1.5,
             ),
@@ -321,7 +359,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // Menu profil.
   Widget _profileMenu({
     required IconData icon,
     required String title,
@@ -331,7 +368,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required VoidCallback onTap,
   }) {
     return Material(
-      color: Colors.white,
+      color: cardColor,
       borderRadius: BorderRadius.circular(15),
       child: InkWell(
         borderRadius: BorderRadius.circular(15),
@@ -343,7 +380,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(15),
-            border: Border.all(color: _line),
+            border: Border.all(color: lineColor),
           ),
           child: Row(
             children: [
@@ -369,28 +406,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
-                        color: _darkPlum,
+                        color: textColor,
                       ),
                     ),
                     const SizedBox(height: 5),
                     Text(
                       subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: _muted,
+                        color: mutedColor,
                       ),
                     ),
                   ],
                 ),
               ),
 
-              const Icon(
+              Icon(
                 Icons.chevron_right_rounded,
                 size: 23,
-                color: _muted,
+                color: mutedColor,
               ),
             ],
           ),
@@ -399,28 +436,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // Kartu motivasi.
   Widget _buildMotivationCard() {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cardColor,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: _line),
+        border: Border.all(color: lineColor),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(
+          const Icon(
             Icons.favorite_rounded,
             color: _pink,
             size: 23,
           ),
-          SizedBox(width: 12),
+          const SizedBox(width: 12),
           Expanded(
             child: Text(
               'Pelan-pelan tidak apa-apa, yang penting tetap melangkah.',
               style: TextStyle(
-                color: _darkPlum,
+                color: textColor,
                 fontSize: 13,
                 height: 1.5,
               ),
@@ -447,7 +483,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => const SettingsScreen(),
+        builder: (_) => const PengaturanScreen(),
       ),
     );
   }
@@ -456,21 +492,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: cardColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
         ),
         title: Text(
           title,
-          style: const TextStyle(
-            color: _darkPlum,
+          style: TextStyle(
+            color: textColor,
             fontWeight: FontWeight.bold,
           ),
         ),
         content: Text(
           message,
-          style: const TextStyle(
-            color: _muted,
+          style: TextStyle(
+            color: mutedColor,
             height: 1.6,
             fontSize: 13,
           ),
@@ -478,232 +514,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text(
+            child: Text(
               'Tutup',
               style: TextStyle(
-                color: _plum,
+                color: isDark
+                    ? const Color(0xFFC6A9F0)
+                    : _plum,
                 fontWeight: FontWeight.w600,
               ),
             ),
           ),
         ],
       ),
-    );
-  }
-}
-
-// =====================================================
-// HALAMAN PENGATURAN
-// =====================================================
-
-class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
-
-  @override
-  State<SettingsScreen> createState() => _SettingsScreenState();
-}
-
-class _SettingsScreenState extends State<SettingsScreen> {
-  bool notificationEnabled = true;
-  bool reminderEnabled = true;
-  bool isLoading = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadSettings();
-  }
-
-  Future<void> _loadSettings() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-
-      if (!mounted) return;
-
-      setState(() {
-        notificationEnabled =
-            prefs.getBool('notification_enabled') ?? true;
-        reminderEnabled =
-            prefs.getBool('reminder_enabled') ?? true;
-        isLoading = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => isLoading = false);
-    }
-  }
-
-  Future<void> _saveSetting(String key, bool value) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(key, value);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: _background,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        title: const Text(
-          'Pengaturan',
-          style: TextStyle(
-            color: _darkPlum,
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
-          ),
-        ),
-        iconTheme: const IconThemeData(
-          color: _darkPlum,
-        ),
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
-          child: Divider(
-            height: 1,
-            thickness: 1,
-            color: _line,
-          ),
-        ),
-      ),
-      body: isLoading
-          ? const Center(
-              child: CircularProgressIndicator(
-                color: _plum,
-              ),
-            )
-          : ListView(
-              padding: const EdgeInsets.all(18),
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 4,
-                      height: 20,
-                      decoration: BoxDecoration(
-                        color: _pink,
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                    ),
-                    const SizedBox(width: 9),
-                    const Text(
-                      'Preferensi Aplikasi',
-                      style: TextStyle(
-                        color: _darkPlum,
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 15),
-
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(15),
-                    border: Border.all(color: _line),
-                  ),
-                  child: Column(
-                    children: [
-                      SwitchListTile(
-                        activeThumbColor: _plum,
-                        secondary: Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: _softLavender,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: const Icon(
-                            Icons.notifications_active_outlined,
-                            color: _plum,
-                            size: 21,
-                          ),
-                        ),
-                        title: const Text(
-                          'Notifikasi',
-                          style: TextStyle(
-                            color: _darkPlum,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        subtitle: const Text(
-                          'Aktifkan notifikasi StudyMate',
-                          style: TextStyle(
-                            color: _muted,
-                            fontSize: 12,
-                          ),
-                        ),
-                        value: notificationEnabled,
-                        onChanged: (value) async {
-                          setState(() {
-                            notificationEnabled = value;
-                          });
-
-                          await _saveSetting(
-                            'notification_enabled',
-                            value,
-                          );
-                        },
-                      ),
-
-                      const Divider(
-                        height: 1,
-                        indent: 16,
-                        endIndent: 16,
-                        color: _line,
-                      ),
-
-                      SwitchListTile(
-                        activeThumbColor: _plum,
-                        secondary: Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: _softPink,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: const Icon(
-                            Icons.alarm_on_outlined,
-                            color: _pink,
-                            size: 21,
-                          ),
-                        ),
-                        title: const Text(
-                          'Pengingat Deadline',
-                          style: TextStyle(
-                            color: _darkPlum,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        subtitle: const Text(
-                          'Mengingatkan tugas mendekati deadline',
-                          style: TextStyle(
-                            color: _muted,
-                            fontSize: 12,
-                          ),
-                        ),
-                        value: reminderEnabled,
-                        onChanged: (value) async {
-                          setState(() {
-                            reminderEnabled = value;
-                          });
-
-                          await _saveSetting(
-                            'reminder_enabled',
-                            value,
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
     );
   }
 }

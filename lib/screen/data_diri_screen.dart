@@ -7,15 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const Color _plum = Color(0xFF66527F);
-const Color _darkPlum = Color(0xFF423650);
-const Color _background = Color(0xFFFAF8FC);
-const Color _line = Color(0xFFEAE5EF);
-const Color _muted = Color(0xFF8B8494);
 const Color _pink = Color(0xFFD7799E);
-const Color _softLavender = Color(0xFFF0EBF7);
-const Color _softPink = Color(0xFFFFF0F5);
-const Color _softMint = Color(0xFFE8F5EF);
-const Color _softPeach = Color(0xFFFFF1E5);
 
 const List<String> _semesterOptions = [
   'Semester 1',
@@ -44,6 +36,42 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
 
   Uint8List? fotoProfil;
   bool isLoading = true;
+
+  bool get isDark =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  Color get background =>
+      Theme.of(context).scaffoldBackgroundColor;
+
+  Color get cardColor =>
+      Theme.of(context).cardColor;
+
+  Color get textColor =>
+      Theme.of(context).colorScheme.onSurface;
+
+  Color get mutedColor => isDark
+      ? const Color(0xFFB7AFC5)
+      : const Color(0xFF8B8494);
+
+  Color get lineColor => isDark
+      ? const Color(0xFF3B344B)
+      : const Color(0xFFEAE5EF);
+
+  Color get softLavender => isDark
+      ? const Color(0xFF352B45)
+      : const Color(0xFFF0EBF7);
+
+  Color get softPink => isDark
+      ? const Color(0xFF422D3A)
+      : const Color(0xFFFFF0F5);
+
+  Color get softMint => isDark
+      ? const Color(0xFF263D35)
+      : const Color(0xFFE8F5EF);
+
+  Color get softPeach => isDark
+      ? const Color(0xFF443729)
+      : const Color(0xFFFFF1E5);
 
   @override
   void initState() {
@@ -188,36 +216,36 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return const Scaffold(
-        backgroundColor: _background,
-        body: Center(
+      return Scaffold(
+        backgroundColor: background,
+        body: const Center(
           child: CircularProgressIndicator(color: _plum),
         ),
       );
     }
 
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: cardColor,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
-        title: const Text(
+        title: Text(
           'Data Diri',
           style: TextStyle(
-            color: _darkPlum,
+            color: textColor,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
         ),
-        iconTheme: const IconThemeData(color: _darkPlum),
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
+        iconTheme: IconThemeData(color: textColor),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
           child: Divider(
             height: 1,
             thickness: 1,
-            color: _line,
+            color: lineColor,
           ),
         ),
       ),
@@ -230,10 +258,10 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
 
             const SizedBox(height: 28),
 
-            const Text(
+            Text(
               'Informasi Pribadi',
               style: TextStyle(
-                color: _darkPlum,
+                color: textColor,
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
               ),
@@ -241,10 +269,10 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
 
             const SizedBox(height: 5),
 
-            const Text(
+            Text(
               'Informasi akun dan identitas akademikmu.',
               style: TextStyle(
-                color: _muted,
+                color: mutedColor,
                 fontSize: 12,
               ),
             ),
@@ -255,8 +283,10 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
               icon: Icons.person_outline_rounded,
               title: 'Nama Lengkap',
               value: nama,
-              iconColor: _plum,
-              iconBackground: _softLavender,
+              iconColor: isDark
+                  ? const Color(0xFFC6A9F0)
+                  : _plum,
+              iconBackground: softLavender,
             ),
 
             _buildInfoCard(
@@ -264,7 +294,7 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
               title: 'Nomor Pokok Mahasiswa',
               value: npm,
               iconColor: _pink,
-              iconBackground: _softPink,
+              iconBackground: softPink,
             ),
 
             _buildInfoCard(
@@ -272,7 +302,7 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
               title: 'Program Studi',
               value: programStudi,
               iconColor: const Color(0xFF36A875),
-              iconBackground: _softMint,
+              iconBackground: softMint,
             ),
 
             _buildInfoCard(
@@ -280,7 +310,7 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
               title: 'Semester',
               value: semester,
               iconColor: const Color(0xFFE39A42),
-              iconBackground: _softPeach,
+              iconBackground: softPeach,
             ),
 
             _buildInfoCard(
@@ -288,7 +318,7 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
               title: 'Email',
               value: email,
               iconColor: _pink,
-              iconBackground: _softPink,
+              iconBackground: softPink,
             ),
 
             const SizedBox(height: 14),
@@ -331,25 +361,28 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
         vertical: 27,
       ),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [
-            Color(0xFFF0EBF7),
-            Color(0xFFFFF0F5),
-          ],
+        gradient: LinearGradient(
+          colors: isDark
+              ? const [
+                  Color(0xFF352B45),
+                  Color(0xFF3D2938),
+                ]
+              : const [
+                  Color(0xFFF0EBF7),
+                  Color(0xFFFFF0F5),
+                ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(21),
-        border: Border.all(
-          color: const Color(0xFFEAE1F0),
-        ),
+        border: Border.all(color: lineColor),
       ),
       child: Column(
         children: [
           Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: cardColor,
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
@@ -361,14 +394,16 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
             ),
             child: CircleAvatar(
               radius: 49,
-              backgroundColor: _softLavender,
+              backgroundColor: softLavender,
               backgroundImage:
                   fotoProfil != null ? MemoryImage(fotoProfil!) : null,
               child: fotoProfil == null
-                  ? const Icon(
+                  ? Icon(
                       Icons.person_rounded,
                       size: 53,
-                      color: _plum,
+                      color: isDark
+                          ? const Color(0xFFC6A9F0)
+                          : _plum,
                     )
                   : null,
             ),
@@ -379,10 +414,10 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
           Text(
             nama,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 21,
               fontWeight: FontWeight.w800,
-              color: _darkPlum,
+              color: textColor,
             ),
           ),
 
@@ -394,25 +429,27 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
               vertical: 7,
             ),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.85),
+              color: cardColor,
               borderRadius: BorderRadius.circular(30),
-              border: Border.all(
-                color: Colors.white,
-              ),
+              border: Border.all(color: lineColor),
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   Icons.school_rounded,
                   size: 15,
-                  color: _plum,
+                  color: isDark
+                      ? const Color(0xFFC6A9F0)
+                      : _plum,
                 ),
-                SizedBox(width: 6),
+                const SizedBox(width: 6),
                 Text(
                   'Mahasiswa',
                   style: TextStyle(
-                    color: _plum,
+                    color: isDark
+                        ? const Color(0xFFC6A9F0)
+                        : _plum,
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
                   ),
@@ -425,8 +462,8 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
 
           Text(
             npm,
-            style: const TextStyle(
-              color: _muted,
+            style: TextStyle(
+              color: mutedColor,
               fontSize: 13,
               fontWeight: FontWeight.w600,
               letterSpacing: 1,
@@ -451,12 +488,14 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
         vertical: 15,
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cardColor,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: _line),
+        border: Border.all(color: lineColor),
         boxShadow: [
           BoxShadow(
-            color: _darkPlum.withValues(alpha: 0.025),
+            color: Colors.black.withValues(
+              alpha: isDark ? 0.08 : 0.025,
+            ),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -486,8 +525,8 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
-                    color: _muted,
+                  style: TextStyle(
+                    color: mutedColor,
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                   ),
@@ -495,8 +534,8 @@ class _DataDiriScreenState extends State<DataDiriScreen> {
                 const SizedBox(height: 5),
                 Text(
                   value,
-                  style: const TextStyle(
-                    color: _darkPlum,
+                  style: TextStyle(
+                    color: textColor,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     height: 1.35,
@@ -547,6 +586,30 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
   late String semester;
   Uint8List? fotoSementara;
   bool sedangMemilihFoto = false;
+
+  bool get isDark =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  Color get background =>
+      Theme.of(context).scaffoldBackgroundColor;
+
+  Color get cardColor =>
+      Theme.of(context).cardColor;
+
+  Color get textColor =>
+      Theme.of(context).colorScheme.onSurface;
+
+  Color get mutedColor => isDark
+      ? const Color(0xFFB7AFC5)
+      : const Color(0xFF8B8494);
+
+  Color get lineColor => isDark
+      ? const Color(0xFF3B344B)
+      : const Color(0xFFEAE5EF);
+
+  Color get softLavender => isDark
+      ? const Color(0xFF352B45)
+      : const Color(0xFFF0EBF7);
 
   @override
   void initState() {
@@ -652,28 +715,30 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
   ) {
     return InputDecoration(
       labelText: label,
-      labelStyle: const TextStyle(
-        color: _muted,
+      labelStyle: TextStyle(
+        color: mutedColor,
         fontSize: 13,
       ),
       prefixIcon: Icon(
         icon,
-        color: _plum,
+        color: isDark
+            ? const Color(0xFFC6A9F0)
+            : _plum,
         size: 21,
       ),
       filled: true,
-      fillColor: Colors.white,
+      fillColor: cardColor,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: 15,
         vertical: 16,
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: _line),
+        borderSide: BorderSide(color: lineColor),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: _line),
+        borderSide: BorderSide(color: lineColor),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
@@ -688,27 +753,27 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: cardColor,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
-        title: const Text(
+        title: Text(
           'Edit Data Diri',
           style: TextStyle(
-            color: _darkPlum,
+            color: textColor,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
         ),
-        iconTheme: const IconThemeData(color: _darkPlum),
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
+        iconTheme: IconThemeData(color: textColor),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
           child: Divider(
             height: 1,
             thickness: 1,
-            color: _line,
+            color: lineColor,
           ),
         ),
       ),
@@ -719,7 +784,7 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
             Container(
               padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: cardColor,
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
@@ -731,15 +796,17 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
               ),
               child: CircleAvatar(
                 radius: 53,
-                backgroundColor: _softLavender,
+                backgroundColor: softLavender,
                 backgroundImage: fotoSementara != null
                     ? MemoryImage(fotoSementara!)
                     : null,
                 child: fotoSementara == null
-                    ? const Icon(
+                    ? Icon(
                         Icons.person_rounded,
                         size: 57,
-                        color: _plum,
+                        color: isDark
+                            ? const Color(0xFFC6A9F0)
+                            : _plum,
                       )
                     : null,
               ),
@@ -768,7 +835,9 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
                     : 'Ubah Foto Profil',
               ),
               style: TextButton.styleFrom(
-                foregroundColor: _plum,
+                foregroundColor: isDark
+                    ? const Color(0xFFC6A9F0)
+                    : _plum,
                 textStyle: const TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
@@ -782,30 +851,35 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [
-                    Color(0xFFF0EBF7),
-                    Color(0xFFFFF0F5),
-                  ],
+                gradient: LinearGradient(
+                  colors: isDark
+                      ? const [
+                          Color(0xFF352B45),
+                          Color(0xFF3D2938),
+                        ]
+                      : const [
+                          Color(0xFFF0EBF7),
+                          Color(0xFFFFF0F5),
+                        ],
                 ),
                 borderRadius: BorderRadius.circular(15),
-                border: Border.all(
-                  color: const Color(0xFFEAE1F0),
-                ),
+                border: Border.all(color: lineColor),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Icon(
                     Icons.edit_note_rounded,
-                    color: _plum,
+                    color: isDark
+                        ? const Color(0xFFC6A9F0)
+                        : _plum,
                     size: 24,
                   ),
-                  SizedBox(width: 11),
+                  const SizedBox(width: 11),
                   Expanded(
                     child: Text(
                       'Perbarui informasi pribadimu melalui formulir berikut.',
                       style: TextStyle(
-                        color: _darkPlum,
+                        color: textColor,
                         fontSize: 12,
                         height: 1.5,
                       ),
@@ -821,6 +895,7 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
             TextField(
               controller: namaController,
               textCapitalization: TextCapitalization.words,
+              style: TextStyle(color: textColor),
               decoration: _inputDecoration(
                 'Masukkan nama lengkap',
                 Icons.person_outline,
@@ -833,6 +908,7 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
             TextField(
               controller: npmController,
               keyboardType: TextInputType.number,
+              style: TextStyle(color: textColor),
               decoration: _inputDecoration(
                 'Masukkan NPM',
                 Icons.badge_outlined,
@@ -844,6 +920,7 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
             _buildFormLabel('Program Studi'),
             TextField(
               controller: prodiController,
+              style: TextStyle(color: textColor),
               decoration: _inputDecoration(
                 'Masukkan program studi',
                 Icons.school_outlined,
@@ -861,16 +938,20 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
                 'Pilih semester',
                 Icons.menu_book_outlined,
               ),
-              dropdownColor: Colors.white,
+              dropdownColor: cardColor,
               borderRadius: BorderRadius.circular(14),
+              style: TextStyle(
+                color: textColor,
+                fontSize: 14,
+              ),
               items: _semesterOptions
                   .map(
                     (item) => DropdownMenuItem<String>(
                       value: item,
                       child: Text(
                         item,
-                        style: const TextStyle(
-                          color: _darkPlum,
+                        style: TextStyle(
+                          color: textColor,
                           fontSize: 14,
                         ),
                       ),
@@ -890,6 +971,7 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
             TextField(
               controller: emailController,
               keyboardType: TextInputType.emailAddress,
+              style: TextStyle(color: textColor),
               decoration: _inputDecoration(
                 'Masukkan alamat email',
                 Icons.email_outlined,
@@ -934,9 +1016,9 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
               child: OutlinedButton(
                 onPressed: () => Navigator.pop(context),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: _darkPlum,
-                  side: const BorderSide(color: _line),
-                  backgroundColor: Colors.white,
+                  foregroundColor: textColor,
+                  side: BorderSide(color: lineColor),
+                  backgroundColor: cardColor,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -962,8 +1044,8 @@ class _EditDataDiriScreenState extends State<EditDataDiriScreen> {
         alignment: Alignment.centerLeft,
         child: Text(
           label,
-          style: const TextStyle(
-            color: _darkPlum,
+          style: TextStyle(
+            color: textColor,
             fontSize: 13,
             fontWeight: FontWeight.w600,
           ),

@@ -3,16 +3,9 @@ import 'package:flutter/material.dart';
 import 'tambah_jadwal_screen.dart';
 
 const Color _plum = Color(0xFF66527F);
-const Color _darkPlum = Color(0xFF423650);
-const Color _lavender = Color(0xFFEDE6F6);
-const Color _softLavender = Color(0xFFF6F2FA);
 const Color _pink = Color(0xFFD98EAD);
-const Color _softPink = Color(0xFFFAEDF2);
-const Color _softMint = Color(0xFFE8F5EF);
 const Color _mint = Color(0xFF55A88A);
-const Color _background = Color(0xFFFAF8FC);
-const Color _line = Color(0xFFECE6F0);
-const Color _muted = Color(0xFF92899B);
+const Color _red = Color(0xFFD65353);
 
 class JadwalScreen extends StatefulWidget {
   const JadwalScreen({super.key});
@@ -22,6 +15,41 @@ class JadwalScreen extends StatefulWidget {
 }
 
 class _JadwalScreenState extends State<JadwalScreen> {
+  bool get isDark =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  Color get background =>
+      Theme.of(context).scaffoldBackgroundColor;
+
+  Color get surface =>
+      Theme.of(context).colorScheme.surface;
+
+  Color get textColor =>
+      Theme.of(context).colorScheme.onSurface;
+
+  Color get muted =>
+      Theme.of(context).colorScheme.onSurfaceVariant;
+
+  Color get line =>
+      Theme.of(context).colorScheme.outlineVariant;
+
+  Color get primary =>
+      Theme.of(context).colorScheme.primary;
+
+  Color get lavender =>
+      isDark ? const Color(0xFF352A49) : const Color(0xFFEDE6F6);
+
+  Color get softLavender =>
+      isDark ? const Color(0xFF2B2437) : const Color(0xFFF6F2FA);
+
+  Color get softPink =>
+      isDark ? const Color(0xFF422D3B) : const Color(0xFFFAEDF2);
+
+  Color get softMint =>
+      isDark ? const Color(0xFF293D35) : const Color(0xFFE8F5EF);
+
+  Color get darkPlum => textColor;
+
   final List<Map<String, String>> daftarJadwal = [
     {
       'hari': 'Senin',
@@ -62,12 +90,12 @@ class _JadwalScreenState extends State<JadwalScreen> {
     _mint,
   ];
 
-  final List<Color> _warnaLatar = [
-    _softLavender,
-    _softPink,
-    const Color(0xFFF0ECFA),
-    _softMint,
-  ];
+  List<Color> get _warnaLatar => [
+        lavender,
+        softPink,
+        softLavender,
+        softMint,
+      ];
 
   Future<void> _tambahJadwal() async {
     final hasil = await Navigator.push<Map<String, String>>(
@@ -96,7 +124,7 @@ class _JadwalScreenState extends State<JadwalScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      backgroundColor: Colors.white,
+      backgroundColor: surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(25),
@@ -131,19 +159,19 @@ class _JadwalScreenState extends State<JadwalScreen> {
                 ),
               ),
               const SizedBox(height: 17),
-              const Text(
+              Text(
                 'Detail Jadwal',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
-                  color: _darkPlum,
+                  color: textColor,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 jadwal['mataKuliah'] ?? '-',
-                style: const TextStyle(
-                  color: _muted,
+                style: TextStyle(
+                  color: muted,
                   fontSize: 13,
                 ),
               ),
@@ -189,7 +217,7 @@ class _JadwalScreenState extends State<JadwalScreen> {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _plum,
+                    backgroundColor: primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -213,9 +241,11 @@ class _JadwalScreenState extends State<JadwalScreen> {
                   ),
                   label: const Text('Hapus Jadwal'),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFFD65353),
-                    side: const BorderSide(
-                      color: Color(0xFFF0CCCC),
+                    foregroundColor: _red,
+                    side: BorderSide(
+                      color: isDark
+                          ? const Color(0xFF754747)
+                          : const Color(0xFFF0CCCC),
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
@@ -241,9 +271,9 @@ class _JadwalScreenState extends State<JadwalScreen> {
       margin: const EdgeInsets.only(bottom: 11),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: _background,
+        color: background,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: _line),
+        border: Border.all(color: line),
       ),
       child: Row(
         children: [
@@ -267,16 +297,16 @@ class _JadwalScreenState extends State<JadwalScreen> {
               children: [
                 Text(
                   label,
-                  style: const TextStyle(
-                    color: _muted,
+                  style: TextStyle(
+                    color: muted,
                     fontSize: 11,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   nilai,
-                  style: const TextStyle(
-                    color: _darkPlum,
+                  style: TextStyle(
+                    color: textColor,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -321,14 +351,14 @@ class _JadwalScreenState extends State<JadwalScreen> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          backgroundColor: Colors.white,
+          backgroundColor: surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
-          title: const Text(
+          title: Text(
             'Hapus Jadwal?',
             style: TextStyle(
-              color: _darkPlum,
+              color: textColor,
               fontSize: 18,
               fontWeight: FontWeight.w700,
             ),
@@ -336,8 +366,8 @@ class _JadwalScreenState extends State<JadwalScreen> {
           content: Text(
             'Jadwal ${daftarJadwal[index]['mataKuliah']} '
             'akan dihapus dari daftar.',
-            style: const TextStyle(
-              color: _muted,
+            style: TextStyle(
+              color: muted,
               fontSize: 13,
               height: 1.5,
             ),
@@ -346,16 +376,16 @@ class _JadwalScreenState extends State<JadwalScreen> {
             TextButton(
               onPressed: () =>
                   Navigator.pop(dialogContext, false),
-              child: const Text(
+              child: Text(
                 'Batal',
-                style: TextStyle(color: _muted),
+                style: TextStyle(color: muted),
               ),
             ),
             FilledButton(
               onPressed: () =>
                   Navigator.pop(dialogContext, true),
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFFD65353),
+                backgroundColor: _red,
                 foregroundColor: Colors.white,
                 elevation: 0,
               ),
@@ -381,7 +411,9 @@ class _JadwalScreenState extends State<JadwalScreen> {
       SnackBar(
         content: Text(pesan),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: _darkPlum,
+        backgroundColor: isDark
+            ? const Color(0xFF352A49)
+            : const Color(0xFF423650),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
@@ -392,19 +424,19 @@ class _JadwalScreenState extends State<JadwalScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: background,
       appBar: AppBar(
-        backgroundColor: _background,
+        backgroundColor: background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        foregroundColor: _darkPlum,
-        title: const Text(
+        foregroundColor: textColor,
+        title: Text(
           'Jadwal Kuliah',
           style: TextStyle(
             fontSize: 19,
             fontWeight: FontWeight.w700,
-            color: _darkPlum,
+            color: textColor,
           ),
         ),
       ),
@@ -422,13 +454,13 @@ class _JadwalScreenState extends State<JadwalScreen> {
                 const SizedBox(height: 27),
                 Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Text(
                         'Jadwal Mingguan',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
-                          color: _darkPlum,
+                          color: textColor,
                         ),
                       ),
                     ),
@@ -438,13 +470,13 @@ class _JadwalScreenState extends State<JadwalScreen> {
                         vertical: 7,
                       ),
                       decoration: BoxDecoration(
-                        color: _lavender,
+                        color: lavender,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
                         '${daftarJadwal.length} Jadwal',
-                        style: const TextStyle(
-                          color: _plum,
+                        style: TextStyle(
+                          color: primary,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                         ),
@@ -453,10 +485,10 @@ class _JadwalScreenState extends State<JadwalScreen> {
                   ],
                 ),
                 const SizedBox(height: 7),
-                const Text(
+                Text(
                   'Agenda perkuliahan yang perlu kamu perhatikan.',
                   style: TextStyle(
-                    color: _muted,
+                    color: muted,
                     fontSize: 11,
                   ),
                 ),
@@ -473,7 +505,7 @@ class _JadwalScreenState extends State<JadwalScreen> {
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'fab-jadwal',
         onPressed: _tambahJadwal,
-        backgroundColor: _plum,
+        backgroundColor: primary,
         foregroundColor: Colors.white,
         elevation: 3,
         icon: const Icon(Icons.add_rounded, size: 21),
@@ -488,7 +520,7 @@ class _JadwalScreenState extends State<JadwalScreen> {
     );
   }
 
-  // HEADER FOTO KALENDER FULL BACKGROUND
+  // HEADER FOTO KALENDER
   Widget _header() {
     return Container(
       height: 220,
@@ -497,7 +529,7 @@ class _JadwalScreenState extends State<JadwalScreen> {
         borderRadius: BorderRadius.circular(23),
         boxShadow: [
           BoxShadow(
-            color: _plum.withValues(alpha: 0.17),
+            color: primary.withValues(alpha: 0.17),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
@@ -508,7 +540,6 @@ class _JadwalScreenState extends State<JadwalScreen> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            // FOTO KALENDER MEMENUHI SELURUH BANNER
             Image.network(
               'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1000',
               fit: BoxFit.cover,
@@ -517,10 +548,10 @@ class _JadwalScreenState extends State<JadwalScreen> {
                 if (progress == null) return child;
 
                 return Container(
-                  color: _softLavender,
-                  child: const Center(
+                  color: softLavender,
+                  child: Center(
                     child: CircularProgressIndicator(
-                      color: _plum,
+                      color: primary,
                       strokeWidth: 2,
                     ),
                   ),
@@ -528,19 +559,15 @@ class _JadwalScreenState extends State<JadwalScreen> {
               },
               errorBuilder: (context, error, stackTrace) {
                 return Container(
-                  color: _lavender,
-                  child: const Center(
-                    child: Icon(
-                      Icons.calendar_month_rounded,
-                      color: _plum,
-                      size: 45,
-                    ),
+                  color: lavender,
+                  child: Icon(
+                    Icons.calendar_month_rounded,
+                    color: primary,
+                    size: 45,
                   ),
                 );
               },
             ),
-
-            // LAPISAN GRADASI TRANSPARAN
             Container(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
@@ -555,8 +582,6 @@ class _JadwalScreenState extends State<JadwalScreen> {
                 ),
               ),
             ),
-
-            // TULISAN DI ATAS FOTO
             Positioned(
               left: 20,
               right: 20,
@@ -637,12 +662,14 @@ class _JadwalScreenState extends State<JadwalScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 13),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: _line),
+        border: Border.all(color: line),
         boxShadow: [
           BoxShadow(
-            color: _darkPlum.withValues(alpha: 0.025),
+            color: darkPlum.withValues(
+              alpha: isDark ? 0.12 : 0.025,
+            ),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -694,10 +721,10 @@ class _JadwalScreenState extends State<JadwalScreen> {
                     children: [
                       Text(
                         jadwal['mataKuliah'] ?? '-',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 13,
-                          color: _darkPlum,
+                          color: textColor,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -712,9 +739,9 @@ class _JadwalScreenState extends State<JadwalScreen> {
                           Expanded(
                             child: Text(
                               jadwal['jam'] ?? '-',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11,
-                                color: _muted,
+                                color: muted,
                               ),
                             ),
                           ),
@@ -732,9 +759,9 @@ class _JadwalScreenState extends State<JadwalScreen> {
                           Expanded(
                             child: Text(
                               jadwal['ruang'] ?? '-',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11,
-                                color: _muted,
+                                color: muted,
                               ),
                             ),
                           ),
@@ -744,9 +771,9 @@ class _JadwalScreenState extends State<JadwalScreen> {
                   ),
                 ),
                 const SizedBox(width: 5),
-                const Icon(
+                Icon(
                   Icons.chevron_right_rounded,
-                  color: _muted,
+                  color: muted,
                   size: 22,
                 ),
               ],
@@ -768,33 +795,33 @@ class _JadwalScreenState extends State<JadwalScreen> {
             width: 90,
             height: 90,
             decoration: BoxDecoration(
-              color: _lavender,
+              color: lavender,
               borderRadius: BorderRadius.circular(25),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.event_note_rounded,
               size: 42,
-              color: _plum,
+              color: primary,
             ),
           ),
         ),
         const SizedBox(height: 22),
-        const Text(
+        Text(
           'Belum Ada Jadwal Kuliah',
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: _darkPlum,
+            color: textColor,
             fontSize: 18,
             fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 9),
-        const Text(
+        Text(
           'Tambahkan jadwal perkuliahanmu agar '
           'semua aktivitas akademik lebih teratur.',
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: _muted,
+            color: muted,
             fontSize: 12,
             height: 1.6,
           ),

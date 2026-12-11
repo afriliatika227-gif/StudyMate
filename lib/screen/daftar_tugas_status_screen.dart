@@ -3,13 +3,8 @@ import 'package:flutter/material.dart';
 import '../database/database_helper.dart';
 
 const Color _plum = Color(0xFF66527F);
-const Color _darkPlum = Color(0xFF423650);
-const Color _background = Color(0xFFFAF8FC);
-const Color _line = Color(0xFFEAE5EF);
-const Color _muted = Color(0xFF8B8494);
 const Color _green = Color(0xFF36A875);
 const Color _orange = Color(0xFFE6A34D);
-const Color _pink = Color(0xFFD7799E);
 
 class DaftarTugasStatusScreen extends StatefulWidget {
   final String status;
@@ -31,26 +26,40 @@ class _DaftarTugasStatusScreenState
   List<Map<String, dynamic>> _daftarTugas = [];
   bool _sedangMemuat = true;
 
+  bool get _isDark =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  Color get _warnaTeks =>
+      Theme.of(context).colorScheme.onSurface;
+
+  Color get _warnaMuted =>
+      _isDark
+          ? Colors.white60
+          : const Color(0xFF8B8494);
+
+  Color get _warnaGaris =>
+      Theme.of(context).dividerColor;
+
+  Color get _warnaKartu =>
+      Theme.of(context).cardColor;
+
   Color _warnaStatus() {
     switch (widget.status) {
       case 'Selesai':
         return _green;
       case 'Sedang Dikerjakan':
-        return _plum;
+        return _isDark
+            ? const Color(0xFFB99AE8)
+            : _plum;
       default:
         return _orange;
     }
   }
 
   Color _warnaLatarStatus() {
-    switch (widget.status) {
-      case 'Selesai':
-        return const Color(0xFFE8F5EF);
-      case 'Sedang Dikerjakan':
-        return const Color(0xFFF0EBF7);
-      default:
-        return const Color(0xFFFFF1E5);
-    }
+    return _warnaStatus().withValues(
+      alpha: _isDark ? 0.20 : 0.12,
+    );
   }
 
   IconData _ikonStatus() {
@@ -116,14 +125,14 @@ class _DaftarTugasStatusScreenState
         gradient: LinearGradient(
           colors: [
             _warnaLatarStatus(),
-            Colors.white,
+            _warnaKartu,
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(17),
         border: Border.all(
-          color: warna.withValues(alpha: 0.15),
+          color: warna.withValues(alpha: 0.25),
         ),
       ),
       child: Row(
@@ -132,7 +141,7 @@ class _DaftarTugasStatusScreenState
             width: 54,
             height: 54,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: _warnaKartu,
               borderRadius: BorderRadius.circular(15),
               boxShadow: [
                 BoxShadow(
@@ -162,10 +171,10 @@ class _DaftarTugasStatusScreenState
                   ),
                 ),
                 const SizedBox(height: 6),
-                const Text(
+                Text(
                   'Pantau perkembangan tugas kuliahmu',
                   style: TextStyle(
-                    color: _muted,
+                    color: _warnaMuted,
                     fontSize: 12,
                     height: 1.4,
                   ),
@@ -181,10 +190,10 @@ class _DaftarTugasStatusScreenState
   Widget _buildJumlahTugas() {
     return Row(
       children: [
-        const Text(
+        Text(
           'Daftar Tugas',
           style: TextStyle(
-            color: _darkPlum,
+            color: _warnaTeks,
             fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
@@ -219,12 +228,14 @@ class _DaftarTugasStatusScreenState
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: _warnaKartu,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: _line),
+        border: Border.all(color: _warnaGaris),
         boxShadow: [
           BoxShadow(
-            color: _darkPlum.withValues(alpha: 0.035),
+            color: Colors.black.withValues(
+              alpha: _isDark ? 0.12 : 0.035,
+            ),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -255,8 +266,8 @@ class _DaftarTugasStatusScreenState
               children: [
                 Text(
                   '${item['title'] ?? 'Tanpa Judul'}',
-                  style: const TextStyle(
-                    color: _darkPlum,
+                  style: TextStyle(
+                    color: _warnaTeks,
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                     height: 1.4,
@@ -266,17 +277,17 @@ class _DaftarTugasStatusScreenState
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.menu_book_outlined,
-                      color: _muted,
+                      color: _warnaMuted,
                       size: 15,
                     ),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
                         '${item['course_name'] ?? 'Mata kuliah'}',
-                        style: const TextStyle(
-                          color: _muted,
+                        style: TextStyle(
+                          color: _warnaMuted,
                           fontSize: 12,
                         ),
                       ),
@@ -311,7 +322,9 @@ class _DaftarTugasStatusScreenState
               width: 29,
               height: 29,
               decoration: BoxDecoration(
-                color: const Color(0xFFE8F5EF),
+                color: _green.withValues(
+                  alpha: _isDark ? 0.22 : 0.12,
+                ),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: const Icon(
@@ -349,10 +362,10 @@ class _DaftarTugasStatusScreenState
               ),
             ),
             const SizedBox(height: 22),
-            const Text(
+            Text(
               'Belum Ada Tugas',
               style: TextStyle(
-                color: _darkPlum,
+                color: _warnaTeks,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -362,8 +375,8 @@ class _DaftarTugasStatusScreenState
               'Belum ada tugas ${widget.status.toLowerCase()}.\n'
               'Yuk, tetap semangat mengatur aktivitas kuliahmu!',
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: _muted,
+              style: TextStyle(
+                color: _warnaMuted,
                 fontSize: 13,
                 height: 1.6,
               ),
@@ -377,40 +390,41 @@ class _DaftarTugasStatusScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor ??
+            Theme.of(context).scaffoldBackgroundColor,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        title: const Text(
+        title: Text(
           'Daftar Tugas',
           style: TextStyle(
-            color: _darkPlum,
+            color: _warnaTeks,
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
         ),
-        iconTheme: const IconThemeData(
-          color: _darkPlum,
+        iconTheme: IconThemeData(
+          color: _warnaTeks,
         ),
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
           child: Divider(
             height: 1,
             thickness: 1,
-            color: _line,
+            color: _warnaGaris,
           ),
         ),
       ),
       body: _sedangMemuat
-          ? const Center(
+          ? Center(
               child: CircularProgressIndicator(
-                color: _plum,
+                color: _warnaStatus(),
               ),
             )
           : RefreshIndicator(
-              color: _plum,
+              color: _warnaStatus(),
               onRefresh: _muatTugas,
               child: _daftarTugas.isEmpty
                   ? ListView(

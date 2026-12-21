@@ -1,17 +1,58 @@
-# studymate
+StudyMate
 
-A new Flutter project.
+Your Academic Companion
 
-## Getting Started
+StudyMate is a Flutter-based mobile application designed to help students manage their academic activities in one place.
 
-This project is a starting point for a Flutter application.
+Features
 
-A few resources to get you started if this is your first Flutter project:
+- Dashboard: Displays an overview of academic activities.
+- Mata Kuliah: Manage course information.
+- Jadwal: Organize and view class schedules.
+- Tugas: Manage assignments, deadlines, and task completion status.
+- Profile: Manage personal profile information.
+- Dark Mode: Supports light and dark themes.
+- Notifications: Provides assignment deadline reminders.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Technologies Used
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter
+- Dart
+- SQLite
+- SharedPreferences
+
+Installation
+
+1. Clone this repository.
+2. Open the project folder.
+3. Install the dependencies:
+
+   ```bash
+   flutter pub get
+   ```
+
+4. Run the application:
+
+   ```bash
+   flutter run
+   ```
+
+Build Android APK
+
+To generate the Android release APK, run:
+
+```bash
+flutter build apk --release
+```
+
+The APK file will be available at:
+
+`build/app/outputs/flutter-apk/app-release.apk`
+
+Project Developer
+
+StudyMate was developed as an academic mobile application project.
+
+---
+
+**StudyMate – Your Academic Companion**

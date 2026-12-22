@@ -1,30 +1,74 @@
+AI_DECLARATION.md
 
-Project Information
-- Project Name: StudyMate
-- Project Type: Android Application
-- Development Framework: Flutter
-- AI Tool Used: ChatGPT (OpenAI)
+Deklarasi Penggunaan Kecerdasan Buatan (AI)
 
-Declaration of AI Usage
+Dokumen ini menjelaskan secara transparan penggunaan alat bantu AI pada proyek akhir Mata Kuliah Mobile Programming.
 
-During the development of the StudyMate application, AI assistance was used as a supporting tool to help with the software development and documentation process.
+| Keterangan | Isi |
+|---|---|
+| Nama proyek | StudyMate: Aplikasi Manajemen Jadwal, Tugas, dan Aktivitas Belajar Mahasiswa Berbasis Mobile Menggunakan Flutter |
+| Jenis proyek | Aplikasi Android |
+| Framework | Flutter (Dart) |
+| Database | SQLite (sqflite) |
+| Penyusun | Tika Afrilia (NPM 2413025078), proyek individu |
+| Dosen pengampu | Ghea Chandra Surawan, M.Pd. dan Dr. Afif Rahman Riyanda, S.Pd., M.Pd.T |
 
-The AI assistance was used for the following purposes:
+AI digunakan sebagai **alat bantu belajar dan penulisan**, bukan pengganti proses berpikir penyusun. Seluruh kode yang dikumpulkan telah dibaca, dipahami, diuji, dan disesuaikan oleh penyusun, sehingga menjadi tanggung jawab penyusun sepenuhnya.
 
-1. Providing explanations and guidance on Flutter and Dart programming concepts.
-2. Assisting with code suggestions and understanding application structure.
-3. Helping identify and troubleshoot programming errors.
-4. Providing suggestions for improving the user interface and user experience.
-5. Assisting with technical documentation and project reporting.
+---
 
-eveloper Responsibility
+1. Daftar Alat
 
-AI was used only as a supporting tool and did not replace the developer's role in the development process.
+| No | Alat AI | Digunakan untuk |
+|---|---|---|
+| 1 | ChatGPT (OpenAI) | Alat AI utama untuk membantu penulisan dan perbaikan kode Flutter/Dart, penjelasan pesan galat, dan saran struktur kode |
+| 2 | Claude (Anthropic) | Membantu menyusun dan merapikan dokumen laporan (proposal, laporan mingguan, dan laporan akhir). Tidak digunakan untuk menulis kode aplikasi |
 
-The developer was responsible for implementing, reviewing, modifying, testing, and validating the application to ensure that its features worked as intended.
+---
 
-All final development decisions and responsibility for the StudyMate application remain with the developer.
+2. Pembagian Peran: Modul Dibantu AI dan Modul Ditulis Manual
 
-Acknowledgement
+| Modul | Peran | Keterangan |
+|---|---|---|
+| Perancangan sistem (PRD, SRD, diagram UML, ERD, wireframe, mockup) | Manual | Dirancang sendiri berdasarkan kebutuhan mahasiswa |
+| Tata letak antarmuka (Beranda, Mata Kuliah, Jadwal, Tugas, Profil) | Dibantu AI dan manual | AI memberi kerangka widget; warna, teks, urutan menu, dan data contoh disesuaikan sendiri |
+| `database_helper.dart` (SQLite) | Dibantu AI | AI membantu kerangka pembuatan tabel dan fungsi CRUD; skema mengikuti rancangan ERD sendiri |
+| Logika CRUD pada halaman | Dibantu AI dan manual | Pemanggilan fungsi, validasi form, dan pemuatan ulang data disesuaikan dan diuji manual |
+| Pencarian dan filter tugas | Dibantu AI dan manual | Logika penyaringan berdasarkan judul, mata kuliah, dan status |
+| `notification_service.dart` | Dibantu AI | Bagian yang paling banyak dibantu AI, lalu disesuaikan agar stabil di perangkat |
+| Halaman Data Diri dan pemilihan foto | Dibantu AI dan manual | Alur edit, tampilan, dan penyimpanan data diri disesuaikan sendiri |
+| Pengujian, perbaikan galat, dan dokumentasi | Manual | Pengujian dilakukan langsung pada perangkat dan emulator |
+| Dokumen laporan | Dibantu AI (Claude) | AI membantu perapian bahasa dan susunan; isi dan data diperiksa oleh penyusun |
 
-This declaration is provided as a statement of transparency regarding the use of AI assistance during the development of StudyMate.
+---
+
+3. Studi Kasus Prompting
+
+Studi Kasus 1: Pembuatan Database Helper SQLite
+
+Prompt:
+> Buatkan `database_helper.dart` untuk aplikasi Flutter dengan sqflite. Ada empat tabel: users, courses, schedules, dan tasks. courses berelasi ke users, sedangkan schedules dan tasks berelasi ke courses. Sertakan fungsi tambah, ambil semua, ubah, dan hapus untuk tiap tabel.
+
+Hasil awal dari AI:
+AI menghasilkan kelas database lengkap dengan pembuatan tabel dan fungsi CRUD. Namun foreign key tidak aktif secara bawaan di SQLite, sehingga saat mata kuliah dihapus, jadwal dan tugas yang berelasi tetap tersimpan sebagai data yatim. Daftar tugas juga tidak menampilkan nama mata kuliah karena fungsi hanya mengambil satu tabel.
+
+**Penyesuaian logika manual:**
+Mengaktifkan foreign key saat database dibuka, menambahkan `ON DELETE CASCADE` pada tabel `schedules` dan `tasks`, serta menulis ulang query daftar tugas dengan `JOIN` ke tabel `courses`. Setelah itu diuji dengan menambah dan menghapus mata kuliah untuk memastikan data terkait ikut terhapus.
+
+ Studi Kasus 2: Pengingat Deadline dengan Local Notification
+
+Prompt:
+> Buatkan `notification_service.dart` memakai flutter_local_notifications yang menjadwalkan pengingat sebelum deadline tugas dan bisa dibatalkan ketika tugas dihapus.
+
+Hasil awal dari AI:
+Kode dapat dikompilasi, tetapi notifikasi tidak muncul pada perangkat Android versi baru. Penyebabnya izin notifikasi belum diminta kepada pengguna dan zona waktu belum diinisialisasi sehingga waktu penjadwalan tidak sesuai.
+
+Penyesuaian logika manual:
+Menambahkan permintaan izin notifikasi, menginisialisasi zona waktu perangkat, menghubungkan penjadwalan dengan saklar Notifikasi dan Pengingat Deadline pada halaman Pengaturan, serta membatalkan pengingat ketika tugas dihapus atau berstatus Selesai. Setelah itu diuji dengan deadline beberapa menit ke depan.
+
+
+4. Pernyataan
+
+Saya menyatakan bahwa penggunaan AI pada proyek ini telah dideklarasikan sebagaimana di atas, dan bahwa saya memahami serta dapat menjelaskan kode yang saya kumpulkan.
+
+Tika Afrilia (2413025078)

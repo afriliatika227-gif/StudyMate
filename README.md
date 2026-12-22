@@ -1,58 +1,122 @@
-StudyMate
 
-Your Academic Companion
+# StudyMate
 
-StudyMate is a Flutter-based mobile application designed to help students manage their academic activities in one place.
+**Your Academic Companion**
 
-Features
+StudyMate adalah aplikasi mobile berbasis Android yang dikembangkan menggunakan Flutter untuk membantu mahasiswa mengelola aktivitas akademik dalam satu aplikasi.
 
-- Dashboard: Displays an overview of academic activities.
-- Mata Kuliah: Manage course information.
-- Jadwal: Organize and view class schedules.
-- Tugas: Manage assignments, deadlines, and task completion status.
-- Profile: Manage personal profile information.
-- Dark Mode: Supports light and dark themes.
-- Notifications: Provides assignment deadline reminders.
+## Fitur Utama
 
-Technologies Used
+- **Dashboard:** Menampilkan ringkasan aktivitas akademik.
+- **Mata Kuliah:** Mengelola informasi mata kuliah.
+- **Jadwal Kuliah:** Mengelola jadwal perkuliahan.
+- **Tugas:** Mengelola tugas, deadline, dan status pengerjaan.
+- **Profil:** Mengelola informasi data diri pengguna.
+- **Notifikasi:** Memberikan pengingat deadline tugas.
+- **Dark Mode:** Menyediakan pilihan tema terang dan gelap.
+
+## Teknologi yang Digunakan
 
 - Flutter
 - Dart
-- SQLite
+- SQLite (sqflite)
 - SharedPreferences
+- flutter_local_notifications
+- image_picker
 
-Installation
+## Tampilan Aplikasi
 
-1. Clone this repository.
-2. Open the project folder.
-3. Install the dependencies:
+### Splash Screen
+
+<img src="./docs/screenshots/splash_screen.jpeg" width="250" alt="Splash Screen StudyMate">
+
+### Mode Terang (Light Mode)
+
+| Beranda | Data Diri |
+|:---:|:---:|
+| <img src="./docs/screenshots/beranda_light.jpeg" width="180"> | <img src="./docs/screenshots/data_diri_light.jpeg" width="180"> |
+
+| Jadwal Kuliah | Kelola Tugas |
+|:---:|:---:|
+| <img src="./docs/screenshots/jadwal_kuliah_light.jpeg" width="180"> | <img src="./docs/screenshots/kelola_tugas_light.jpeg" width="180"> |
+
+| Mata Kuliah | Tambah Mata Kuliah |
+|:---:|:---:|
+| <img src="./docs/screenshots/mata_kuliah_light.jpeg" width="180"> | <img src="./docs/screenshots/tambah_mata_kuliah_light.jpeg" width="180"> |
+
+| Tambah Tugas |
+|:---:|
+| <img src="./docs/screenshots/tambah_tugas_light.jpeg" width="180"> |
+
+### Mode Gelap (Dark Mode)
+
+| Beranda | Data Diri |
+|:---:|:---:|
+| <img src="./docs/screenshots/beranda_dark.jpeg" width="180"> | <img src="./docs/screenshots/data_diri_dark.jpeg" width="180"> |
+
+| Jadwal Kuliah | Kelola Tugas |
+|:---:|:---:|
+| <img src="./docs/screenshots/jadwal_kuliah_dark.jpeg" width="180"> | <img src="./docs/screenshots/kelola_tugas_dark.jpeg" width="180"> |
+
+| Mata Kuliah | Profil |
+|:---:|:---:|
+| <img src="./docs/screenshots/mata_kuliah_dark.jpeg" width="180"> | <img src="./docs/screenshots/profil_dark.jpeg" width="180"> |
+
+| Tambah Jadwal | Tambah Mata Kuliah |
+|:---:|:---:|
+| <img src="./docs/screenshots/tambah_jadwal_dark.jpeg" width="180"> | <img src="./docs/screenshots/tambah_mata_kuliah_dark.jpeg" width="180"> |
+
+## Cara Menjalankan Proyek
+
+### Prasyarat
+
+- Flutter SDK
+- Android SDK
+- Visual Studio Code atau editor kode lainnya
+- Emulator atau perangkat Android
+
+### Instalasi
+
+1. Clone repository:
+
+   ```bash
+   git clone https://github.com/afriliatika227-gif/StudyMate.git
+   ```
+
+2. Masuk ke folder proyek:
+
+   ```bash
+   cd StudyMate
+   ```
+
+3. Instal dependensi:
 
    ```bash
    flutter pub get
    ```
 
-4. Run the application:
+4. Jalankan aplikasi:
 
    ```bash
    flutter run
    ```
 
-Build Android APK
+### Build APK Android
 
-To generate the Android release APK, run:
+Jalankan perintah:
 
 ```bash
 flutter build apk --release
 ```
 
-The APK file will be available at:
+File APK tersedia di:
 
 `build/app/outputs/flutter-apk/app-release.apk`
 
-Project Developer
+## Dokumen Pendukung
 
-StudyMate was developed as an academic mobile application project.
+- [AI Declaration](AI_DECLARATION.md): Deklarasi penggunaan AI, daftar alat, pembagian peran, dan studi kasus prompting.
 
 ---
 
-**StudyMate – Your Academic Companion**
+**StudyMate — Your Academic Companion**
